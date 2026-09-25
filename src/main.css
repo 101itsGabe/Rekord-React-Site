@@ -1,0 +1,22 @@
+.searchBar {
+  flex: 1;
+  padding: 12px;
+  border-radius: 30px;
+  background-color: #363636;
+  color: white;
+  font-family: monospace;
+  font-size: 14px;
+}
+
+.profilePic{
+    width: 100px;
+    height: 120px;
+    padding: 12px;
+    border-radius: 50%;
+    border-color: black;
+}
+
+.profilePicWrapper{
+    border-radius: 50%;
+    display: inline-block;
+}

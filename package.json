@@ -6,9 +6,12 @@
   "dependencies": {
     "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^14.4.3",
+    "dotenv": "^18.0.0",
+    "express": "^5.2.1",
+    "fastest-levenshtein": "^1.0.16",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-spinners": "^0.17.1",
     "web-vitals": "^3.1.0"
   },
   "overrides": {
@@ -16,7 +19,9 @@
     "@adobe/css-tools": "^4.3.1"
   },
   "scripts": {
-    "start": "BROWSER=none WDS_SOCKET_PORT=0 vite --port 3000",
+    "start:react": "BROWSER=none WDS_SOCKET_PORT=0 vite --port 3000",
+    "start:server": "node server/server.js",
+    "start": "concurrently \"npm run start:server\" \"npm run start:react\"",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest"
@@ -40,7 +45,9 @@
     ]
   },
   "devDependencies": {
+    "@testing-library/user-event": "^14.6.7",
     "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^10.0.5",
     "jsdom": "^26.1.0",
     "vite": "^8.0.16",
     "vitest": "^4.1.6"
