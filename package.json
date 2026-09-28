@@ -12,6 +12,7 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-spinners": "^0.17.1",
+    "sqlite3": "^6.0.1",
     "web-vitals": "^3.1.0"
   },
   "overrides": {
@@ -19,7 +20,7 @@
     "@adobe/css-tools": "^4.3.1"
   },
   "scripts": {
-    "start:react": "BROWSER=none WDS_SOCKET_PORT=0 vite --port 3000",
+    "start:react": "vite --port 3000",
     "start:server": "node server/server.js",
     "start": "concurrently \"npm run start:server\" \"npm run start:react\"",
     "build": "vite build",
