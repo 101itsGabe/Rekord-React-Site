@@ -1,3 +1,29 @@
+/*background-color: #282c34;*/
+
+.user-page-background {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.user-main-text {
+  color: white;
+  font-family: monospace;
+  font-size: 30px;
+}
+.user-profile {
+  border-radius: 30%;
+  width: 70px;
+  height: 70px;
+}
+.user-top-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+}
 .searchBar {
   flex: 1;
   padding: 12px;
@@ -8,15 +34,56 @@
   font-size: 14px;
 }
 
-.profilePic{
-    width: 100px;
-    height: 120px;
-    padding: 12px;
-    border-radius: 50%;
-    border-color: black;
+.profilePic {
+  width: 100px;
+  height: 120px;
+  padding: 12px;
+  border-radius: 50%;
+  border-color: black;
 }
 
-.profilePicWrapper{
-    border-radius: 50%;
-    display: inline-block;
+.profilePicWrapper {
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.scroll-container {
+  overflow-x: auto; /* Shows scorll bar when needed*/
+  white-space: nowrap; /*for inline content like text*/
+  gap: 1rem;
+  scroll-snap-type: x mandatory;
+}
+
+.scroll-container > * {
+  flex: 0 0 auto; /*stops items from shrinking*/
+  scroll-snap-align: start;
+}
+
+.sign-up {
+  background-color: #282c34;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100vh;
+  align-items: center;
+  gap: 20px;
+  padding-top: 80px;
+}
+
+.sign-up > * {
+  padding: 10px;
+  min-width: 40vh;
+}
+
+.sign-up-btn {
+  border-radius: 30px;
+  min-width: 100px;
+}
+
+.sign-up-text {
+  border-radius: 30px;
+  background-color: #363636;
+  color: white;
+  font-family: monospace;
+  font-size: 14px;
 }

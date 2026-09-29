@@ -25,9 +25,18 @@ function init() {
         UNIQUE (user_id, song_id)
     );
 
+    CREATE TABLE IF NOT EXISTS songs(
+        id TEXT PRIMARY KEY,
+        title TEXT,
+        artist_id TEXT,
+        artist_name TEXT,
+        length_ms INTEGER,
+        release_date TEXT
+    )
+
     `);
 }
-
+//id, title, artist, album, lengthMs, releaseDate, releaseGroupID
 init();
 
 export default db;

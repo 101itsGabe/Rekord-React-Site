@@ -10,6 +10,7 @@ import { createUser, showUsers, getUserById } from "./models/users.js";
 */
 
 const app = express();
+app.use(express.json());
 //Music DB
 app.get("/api/artist/:query/:pageNum", async (req, res) => {
   const data = await getArtist(req.params.query, req.params.pageNum);
@@ -43,9 +44,15 @@ app.get("/api/song/:query/:pageNum", async (req, res) => {
 });
 
 //Users & Auth
-app.get("/api/createUser", async (req, res) => {
-  //req.params something to get username, email, etc
-  createUser({ email: "manngabe@gmail.com", name: "Gabe", picUrl: "picurl" });
+app.post("/api/createUser", (req, res) => {
+  const { email, username, picUrl } = req.body;
+  try {
+    const user = createUser({ email, username, picUrl });
+    res.json(user);
+  } catch (err) {
+    console.error(err);
+    res.status(409).json({ error: "Email or username already exists" });
+  }
 });
 
 app.get("/api/showUsers", async (req, res) => {
@@ -53,8 +60,9 @@ app.get("/api/showUsers", async (req, res) => {
 });
 
 app.get("/api/getUser/:id", async (req, res) => {
-  const response = getUserById(req.params.id);
-  res.json(response);
+  const user = getUserById(req.params.id);
+  if (!user) return res.status(404).json({ error: "User not found" });
+  res.json(user);
 });
 
 app.listen(3001, "0.0.0.0", () => console.log("Server Running"));

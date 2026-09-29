@@ -6,7 +6,7 @@ import pic from "../pics/profilePic.jpeg";
 import { SongArr } from "../components/songModel.jsx";
 import { ArtistArr } from "../components/artistModel.jsx";
 
-export function SearchPage() {
+export function SearchPage({ setJSX }) {
   const [searchStr, setSearch] = useState("");
   const [searchArr, setArr] = useState([]);
   const [error, setErr] = useState("");
@@ -54,16 +54,24 @@ export function SearchPage() {
     }
   };
 
+  const goToUser = () => {
+    setJSX(2);
+  };
+
   return (
     <div className="App">
       <header className="App-header">
         <div>
           <text>Rekord</text>
           <div className="profilePicWrapper">
-            <img className="profilePic" src={pic} alt="Profile" />
+            <button onClick={goToUser} style={{ borderRadius: "50%" }}>
+              <img className="profilePic" src={pic} alt="Profile" />
+            </button>
           </div>
         </div>
-        <div style={{ display: "flex", gap: 8, width: "90vw" }}>
+        <div
+          style={{ display: "flex", gap: 8, width: "90vw", borderRadius: 30 }}
+        >
           <select
             value={searchType}
             onChange={(e) => {
@@ -84,6 +92,9 @@ export function SearchPage() {
             type="button"
             onClick={() => {
               handleSong();
+            }}
+            style={{
+              borderRadius: 30,
             }}
           >
             Search 🔎

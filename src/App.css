@@ -29,15 +29,3 @@
 .small {
   font-size: 0.75rem;
 }
-
-.scroll-container {
-  overflow-x: auto; /* Shows scorll bar when needed*/
-  white-space: nowrap; /*for inline content like text*/
-  gap: 1rem;
-  scroll-snap-type: x mandatory;
-}
-
-.scroll-container > * {
-  flex: 0 0 auto; /*stops items from shrinking*/
-  scroll-snap-align: start;
-}

@@ -6,8 +6,7 @@ import { getUser } from "../api/authClient";
 export function LogIn({ setPage }) {
   const { setUser } = useUser();
   function handleSignUp() {
-    //createUser("manngabe@gmail.com", "Gabe", "urMom");
-    setPage(0);
+    setPage(3);
   }
 
   async function handleLogIn() {
@@ -17,7 +16,17 @@ export function LogIn({ setPage }) {
   }
 
   return (
-    <div>
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        alignContent: "center",
+        padding: 10,
+        gap: 20,
+        backgroundColor: "#282c34",
+        minHeight: "100vh",
+      }}
+    >
       <button onClick={handleSignUp}>Sign Up</button>
       <button onClick={handleLogIn}>Log In</button>
       <button onClick={showUsers}>Show Users</button>
