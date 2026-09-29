@@ -1,17 +1,23 @@
-import dotenv from 'dotenv';
+import dotenv from "dotenv";
 dotenv.config();
-import express, { response } from 'express';
-import { getSong, getArtist } from './musicApi.js';
+import express, { response } from "express";
+import { getSong, getArtist } from "./musicApi.js";
+import { createUser, showUsers, getUserById } from "./models/users.js";
+
+//Theses are the links that your site would use!!!!!
+/*
+  ex. http://localhost:3001/api/auth?email=manngabe@gmail.com&username=Gabe&pic=picurl
+*/
 
 const app = express();
-
-app.get('/api/artist/:query/:pageNum', async (req, res) =>{
+//Music DB
+app.get("/api/artist/:query/:pageNum", async (req, res) => {
   const data = await getArtist(req.params.query, req.params.pageNum);
-  data.artists.forEach(element => {
+  data.artists.forEach((element) => {
     console.log(element.name + "\n");
   });
   res.json(data);
-})
+});
 
 /*
 app.get('/api/shows/:query', async (req, res) => {
@@ -22,11 +28,11 @@ app.get('/api/shows/:query', async (req, res) => {
 })
   */
 
-app.get('/api/song/:query/:pageNum', async (req, res) => {
+app.get("/api/song/:query/:pageNum", async (req, res) => {
   const data = await getSong(req.params.query, req.params.pageNum);
 
-      //console.log("Count: " + data.count)
-      /*
+  //console.log("Count: " + data.count)
+  /*
       data.recordings.forEach((rec, i) => {
         console.log(`\n===== Song ${i + 1}: ${rec.title} =====`);
         console.log(JSON.stringify(rec, null, 2));
@@ -34,6 +40,21 @@ app.get('/api/song/:query/:pageNum', async (req, res) => {
       */
 
   res.json(data);
-})
+});
 
-app.listen(3001, '0.0.0.0', () => console.log('Server Running'));
+//Users & Auth
+app.get("/api/createUser", async (req, res) => {
+  //req.params something to get username, email, etc
+  createUser({ email: "manngabe@gmail.com", name: "Gabe", picUrl: "picurl" });
+});
+
+app.get("/api/showUsers", async (req, res) => {
+  showUsers();
+});
+
+app.get("/api/getUser/:id", async (req, res) => {
+  const response = getUserById(req.params.id);
+  res.json(response);
+});
+
+app.listen(3001, "0.0.0.0", () => console.log("Server Running"));
