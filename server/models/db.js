@@ -7,6 +7,7 @@ function init() {
   db.exec(`
     CREATE TABLE IF NOT EXISTS users(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
+        google_id TEXT UNIQUE,
         email TEXT NOT NULL UNIQUE,
         username TEXT,
         pic_url TEXT,

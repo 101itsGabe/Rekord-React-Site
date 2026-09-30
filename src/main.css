@@ -14,8 +14,8 @@
 }
 .user-profile {
   border-radius: 30%;
-  width: 70px;
-  height: 70px;
+  width: 150px;
+  height: 150px;
 }
 .user-top-row {
   display: flex;
@@ -35,8 +35,8 @@
 }
 
 .profilePic {
-  width: 100px;
-  height: 120px;
+  width: 150px;
+  height: 150px;
   padding: 12px;
   border-radius: 50%;
   border-color: black;

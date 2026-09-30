@@ -5,6 +5,7 @@ import "../main.css";
 import pic from "../pics/profilePic.jpeg";
 import { SongArr } from "../components/songModel.jsx";
 import { ArtistArr } from "../components/artistModel.jsx";
+import { useUser } from "../components/userContext";
 
 export function SearchPage({ setJSX }) {
   const [searchStr, setSearch] = useState("");
@@ -13,6 +14,7 @@ export function SearchPage({ setJSX }) {
   const [pageNum, setPage] = useState(0);
   const [loading, setLoading] = useState(false);
   const [searchType, setType] = useState("song");
+  const { user } = useUser();
 
   //Need to handle type from html
   const handleSong = async () => {
@@ -61,11 +63,16 @@ export function SearchPage({ setJSX }) {
   return (
     <div className="App">
       <header className="App-header">
+        <text>Rekord</text>
         <div>
-          <text>Rekord</text>
+          <text>{user.username}</text>
           <div className="profilePicWrapper">
             <button onClick={goToUser} style={{ borderRadius: "50%" }}>
-              <img className="profilePic" src={pic} alt="Profile" />
+              <img
+                className="profilePic"
+                src={user.pic_url || pic}
+                alt="Profile"
+              />
             </button>
           </div>
         </div>

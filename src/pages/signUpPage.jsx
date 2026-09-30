@@ -1,15 +1,27 @@
 import { useState } from "react";
 import "../main.css";
 import googlePNG from "../pics/google.png";
-import { createUser } from "../api/authClient";
+import { createUser, authGoogleUser } from "../api/authClient";
 import { useUser } from "../components/userContext";
+import { GoogleLogin } from "@react-oauth/google";
 
 export function SignUp({ setPage }) {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const { setUser } = useUser();
 
-  const handleSingUp = async () => {
+  const handleGoogleSignUp = async (credential) => {
+    try {
+      const user = await authGoogleUser(credential);
+      setUser(user);
+      setPage(0);
+    } catch (err) {
+      console.log(err.message);
+      throw Error(err);
+    }
+  };
+
+  const handleSingUp = async (isGoogle) => {
     try {
       const user = await createUser(email, username, "tempURL");
       setUser(user);
@@ -42,7 +54,23 @@ export function SignUp({ setPage }) {
         <button onClick={handleSingUp} className="sign-up-btn">
           Sign Up
         </button>
-        <button className="sign-up-btn">
+        <GoogleLogin
+          onSuccess={async (credentialResponse) => {
+            try {
+              await handleGoogleSignUp(credentialResponse);
+            } catch (err) {
+              console.log(err.message);
+            }
+          }}
+          onError={() => console.error("Google login failed")}
+        />
+      </div>
+    </div>
+  );
+}
+/*
+<button className="sign-up-btn"
+                onClick={handleSingUp(true)}>
           <div style={{ padding: 5 }}>
             <text>Google Sign Up</text>
             <img
@@ -54,8 +82,4 @@ export function SignUp({ setPage }) {
               }}
             />
           </div>
-        </button>
-      </div>
-    </div>
-  );
-}
+        </button> */
