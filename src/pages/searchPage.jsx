@@ -3,8 +3,8 @@ import { getArtist, getSong, showSongs, showSongCount } from "../api/apiClient";
 import * as Spinners from "react-spinners";
 import "../main.css";
 import pic from "../pics/profilePic.jpeg";
-import { SongArr } from "../components/songModel.jsx";
-import { ArtistArr } from "../components/artistModel.jsx";
+import { SongArr } from "../components/songComponent.jsx";
+import { ArtistArr } from "../components/artistComponent.jsx";
 import { useUser } from "../components/userContext";
 
 export function SearchPage({ setJSX }) {

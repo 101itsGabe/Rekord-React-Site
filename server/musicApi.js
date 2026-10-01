@@ -1,32 +1,48 @@
 import db from "./models/db.js";
 export async function getSong(query, pageNum) {
+  const newQ = newQuery(query);
   const baseURL = "https://musicbrainz.org/ws/2/";
   const offset = pageNum * 10;
+  const seen = new Map();
 
   //Once db is set up check by song title or artist or both
-  const url =
-    baseURL +
-    `recording?query=${encodeURIComponent(query)}&limit=10&offset=${offset}&fmt=json`;
-  const mbRes = await fetch(url, {
-    headers: { "User-Agent": "GTrackList/0.1.0 (manngabe@gmail.com)" },
-  });
-  if (!mbRes.ok) {
-    throw new Error(`MusicBrainz ${mbRes.status}: ${mbRes.text()}`);
+  console.log("newQ Length: " + newQ.length);
+  for (const q of newQ) {
+    const url =
+      baseURL +
+      `recording?query=${encodeURIComponent(q)}&limit=10&offset=${offset}&fmt=json`;
+    const mbRes = await fetch(url, {
+      headers: { "User-Agent": "GTrackList/0.1.0 (manngabe@gmail.com)" },
+    });
+    if (mbRes.status === 503) {
+      await new Promise((r) => setTimeout(r, 2000));
+      mbRes = await fetch(url, { headers });
+    }
+    if (!mbRes.ok) {
+      const body = await mbRes.text();
+      throw new Error(`MusicBrainz ${mbRes.status}: ${body}`);
+    }
+    const data = await mbRes.json();
+    if (data.recordings.length <= 0 || !data.recordings) {
+      console.log("Nothing came up");
+    } else {
+      data.recordings.forEach((song) => {
+        addSongToDB(song);
+        if (!seen.has(song.id)) seen.set(song.id, song);
+      });
+    }
   }
-  const data = await mbRes.json();
-  if (data.recordings.length <= 0 || !data.recordings) {
-    console.log("Nothing came up");
-  }
-
-  data.recordings.forEach((song) => {
-    addSongToDB(song);
-  });
-
-  return data;
+  /*
+  console.log(
+    "\n",
+    [...seen.values()].map((x) => x.title + " " + x["artist-credit"][0].name),
+  );
+  */
+  return [...seen.values()].sort((a, b) => b.score - a.score);
 }
 
 export function checkSongDB(id) {
-  return db.prepare(`SELECT * FROM songs WHERE id = ?`).run(id);
+  return db.prepare(`SELECT * FROM songs WHERE id = ?`).get(id);
 }
 
 export function showSongCount() {
@@ -84,4 +100,30 @@ export async function getArtist(query, pageNum) {
   }
   const data = await mbRes.json();
   return data;
+}
+
+export function newQuery(query) {
+  const words = query.trim().split(/\s+/); //sepereated by whitespace
+  const variants = [];
+  //variants.push(`recording:"${query}~"`);
+  //variants.push(`recording:${words.join(" AND ")}`);
+  const fuzzWords = words.map((w) => `${w}~`); // array
+  variants.push(fuzzWords.join(" ")); // string version
+
+  for (let i = 1; i < fuzzWords.length; i++) {
+    if (
+      i === 1 ||
+      i === fuzzWords.length - 1 ||
+      i === 2 ||
+      i === fuzzWords.length - 2
+    ) {
+      const left = fuzzWords.slice(0, i).join(" ");
+      const right = fuzzWords.slice(i).join(" ");
+      variants.push(`artist:${left} AND recording:${right}`);
+      variants.push(`recording:${left} AND artist:${right}`);
+    }
+  }
+
+  console.log(variants);
+  return variants;
 }

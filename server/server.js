@@ -4,10 +4,9 @@ import express, { response } from "express";
 import {
   getSong,
   getArtist,
-  checkSongDB,
   showSongs,
   showSongCount,
-  addSongToDB,
+  checkSongDB,
 } from "./musicApi.js";
 import {
   createUser,
@@ -41,12 +40,14 @@ app.get("/api/artist/:query/:pageNum", async (req, res) => {
   }
 });
 
+app.get("/api/song/:id", (req, res) => {
+  console.log(req.params.id);
+  const song = checkSongDB(req.params.id);
+  console.log(song);
+});
 app.get("/api/song/:query/:pageNum", async (req, res) => {
   try {
     const data = await getSong(req.params.query, req.params.pageNum);
-    data.recordings.forEach((song) => {
-      if (!checkSongDB(song.id)) addSongToDB(song);
-    });
     return res.json(data);
   } catch (err) {
     console.error(err);

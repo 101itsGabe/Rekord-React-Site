@@ -87,3 +87,68 @@
   font-family: monospace;
   font-size: 14px;
 }
+
+.song-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  gap: 30px;
+  padding: 24px;
+  margin: 0;
+}
+
+.song-list > li {
+  min-width: 0;
+}
+
+.song-div {
+  .song-div {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    box-sizing: border-box;
+    height: 100%;
+    /* keep your background, border, radius, transition */
+  }
+  background: #242323;
+  border: 3px solid #21a2ca;
+  border-radius: 12px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.song-div:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgb(249, 249, 249);
+}
+
+.song-div > img {
+  width: clamp(100px, 12vw, 180px); /* shrinks on small screens */
+  height: auto;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 15%;
+  padding: 10px;
+}
+
+.song-div-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  overflow-wrap: break-word;
+  padding: 5px;
+  font-family:
+    "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+}
+
+.song-div-text button {
+  max-width: 100%;
+  white-space: normal;
+}

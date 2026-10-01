@@ -15,11 +15,20 @@ export async function getStartupShows() {
   return data;
 }
 
+export async function showSQLSong(id) {
+  console.log("id: " + id);
+  try {
+    await fetch(`/api/song/${id}`);
+  } catch (err) {
+    console.error(err.message);
+  }
+}
+
 export async function getSong(query, pageNum) {
   const response = await fetch(`/api/song/${query}/${pageNum}`);
   const data = await response.json();
   //This would have to change once i start pulling from databse not api
-  return data.recordings.map(Song.fromApi);
+  return data.map((rec) => Song.fromApi(rec));
 }
 
 export async function getArtist(query, pageNum) {

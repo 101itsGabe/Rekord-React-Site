@@ -1,6 +1,14 @@
 // src/models/Song.js
 export default class Song {
-  constructor({ id, title, artist, album, lengthMs, releaseDate, releaseGroupID }) {
+  constructor({
+    id,
+    title,
+    artist,
+    album,
+    lengthMs,
+    releaseDate,
+    releaseGroupID,
+  }) {
     this.id = id;
     this.title = title;
     this.artist = artist;
@@ -34,9 +42,9 @@ export default class Song {
 
   get coverUrl() {
     return this.releaseGroupID
-    ? `https://coverartarchive.org/release-group/${this.releaseGroupID}/front-250` // could build a Cover Art Archive URL here later
-        : null
-} 
+      ? `https://coverartarchive.org/release-group/${this.releaseGroupID}/front-250` // could build a Cover Art Archive URL here later
+      : null;
+  }
 }
 
 /*
