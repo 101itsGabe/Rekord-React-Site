@@ -32,9 +32,9 @@ function init() {
         artist_id TEXT,
         artist_name TEXT,
         length_ms INTEGER,
-        release_date TEXT
+        release_date TEXT,
+        cover_url TEXT
     )
-
     `);
 }
 //id, title, artist, album, lengthMs, releaseDate, releaseGroupID

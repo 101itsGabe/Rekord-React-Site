@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { getArtist, getSong } from "../api/apiClient";
+import { getArtist, getSong, showSongs, showSongCount } from "../api/apiClient";
 import * as Spinners from "react-spinners";
 import "../main.css";
 import pic from "../pics/profilePic.jpeg";
@@ -16,6 +16,20 @@ export function SearchPage({ setJSX }) {
   const [searchType, setType] = useState("song");
   const { user } = useUser();
 
+  const handleSongCount = async () => {
+    try {
+      await showSongCount();
+    } catch (err) {
+      console.error(err.message);
+    }
+  };
+  const handleShowSong = async () => {
+    try {
+      await showSongs();
+    } catch (err) {
+      console.error(err.message);
+    }
+  };
   //Need to handle type from html
   const handleSong = async () => {
     try {
@@ -107,6 +121,8 @@ export function SearchPage({ setJSX }) {
             Search 🔎
           </button>
         </div>
+        <button onClick={handleShowSong}>Show Songs</button>
+        <button onClick={handleSongCount}>Show Song Count</button>
         {loading ? (
           <div>
             <Spinners.BounceLoader color="#707ba6" size={60} padding={20} />
