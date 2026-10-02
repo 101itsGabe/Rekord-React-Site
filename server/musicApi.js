@@ -1,44 +1,96 @@
 import db from "./models/db.js";
+import Fuse from "fuse.js";
 export async function getSong(query, pageNum) {
   const newQ = newQuery(query);
   const baseURL = "https://musicbrainz.org/ws/2/";
   const offset = pageNum * 10;
   const seen = new Map();
+  console.log(newQ);
 
   //Once db is set up check by song title or artist or both
-  console.log("newQ Length: " + newQ.length);
-  for (const q of newQ) {
-    const url =
-      baseURL +
-      `recording?query=${encodeURIComponent(q)}&limit=10&offset=${offset}&fmt=json`;
-    const mbRes = await fetch(url, {
+  //console.log("newQ Length: " + newQ.length);
+  const url =
+    baseURL +
+    `recording?query=${encodeURIComponent(newQ)}&limit=50&offset=${offset}&fmt=json`;
+  let mbRes = await fetch(url, {
+    headers: { "User-Agent": "GTrackList/0.1.0 (manngabe@gmail.com)" },
+  });
+  if (mbRes.status === 503) {
+    await new Promise((r) => setTimeout(r, 2000));
+    mbRes = await fetch(url, {
       headers: { "User-Agent": "GTrackList/0.1.0 (manngabe@gmail.com)" },
     });
-    if (mbRes.status === 503) {
-      await new Promise((r) => setTimeout(r, 2000));
-      mbRes = await fetch(url, { headers });
-    }
-    if (!mbRes.ok) {
-      const body = await mbRes.text();
-      throw new Error(`MusicBrainz ${mbRes.status}: ${body}`);
-    }
-    const data = await mbRes.json();
-    if (data.recordings.length <= 0 || !data.recordings) {
-      console.log("Nothing came up");
-    } else {
-      data.recordings.forEach((song) => {
-        addSongToDB(song);
-        if (!seen.has(song.id)) seen.set(song.id, song);
-      });
-    }
   }
+  if (!mbRes.ok) {
+    const body = await mbRes.text();
+    throw new Error(`MusicBrainz ${mbRes.status}: ${body}`);
+  }
+  const data = await mbRes.json();
+  if (data.recordings.length <= 0 || !data.recordings) {
+    console.log("Nothing came up");
+  } else {
+    data.recordings.forEach((song) => {
+      addSongToDB(song);
+      if (!seen.has(song.id)) seen.set(song.id, song);
+    });
+  }
+
+  const sorted = [...seen.values()].sort((a, b) => b.score - a.score);
+  console.log(sorted.map((x) => x.title + " " + x["artist-credit"][0].name));
+  return sorted;
   /*
-  console.log(
+
+    console.log(
     "\n",
     [...seen.values()].map((x) => x.title + " " + x["artist-credit"][0].name),
   );
-  */
-  return [...seen.values()].sort((a, b) => b.score - a.score);
+
+  const fuseObj = sorted.map((s) => ({
+    id: s.id,
+    artist: s["artist-credit"]?.[0]?.name ?? "",
+    title: s.title,
+    raw: s,
+  }));
+
+  const norm = [];
+  const firstStr = newQ.variants[0].toLowerCase().trim().replace(/~\dg, "");
+  lrPairs.map((p) => {
+    p.left = p.left.toLowerCase().trim().replace(/~\d/g, "");
+    p.right = p.right.toLowerCase().trim().replace(/~\d/g, "");
+    newQ.variants[0];
+    //pushin p
+    norm.push(p);
+  });
+  const fuseQuery = [];
+  const finalSong = [];
+  const fuzzyQueries = new Fuse(fuseObj, {
+    keys: ["artist", "title"],
+    threshold: 0.25,
+    includeScore: true,
+    ignoreDiacritics: true,
+  });
+  for (const { left, right } of norm) {
+    fuseQuery.push(
+      { $and: [{ artist: left }, { title: right }] },
+      { $and: [{ artist: right }, { title: left }] },
+    );
+  }
+
+  console.log("\n\n FuzzyQuery Search \n\n");
+
+  console.log(fuzzyQueries.search({ title: firstStr }));
+  for (const q of fuseQuery) {
+    console.log(fuzzyQueries.search(q));
+  }
+  //console.log(fuzzyQueries.search({ artist: norm[0].right }));
+  /*
+  for (const q of fuseQuery) {
+    //console.log(q);
+    for (const song of fuzzyQueries.search(q)) {
+      console.log(song);
+    }
+  }
+*/
 }
 
 export function checkSongDB(id) {
@@ -103,27 +155,19 @@ export async function getArtist(query, pageNum) {
 }
 
 export function newQuery(query) {
-  const words = query.trim().split(/\s+/); //sepereated by whitespace
-  const variants = [];
-  //variants.push(`recording:"${query}~"`);
-  //variants.push(`recording:${words.join(" AND ")}`);
-  const fuzzWords = words.map((w) => `${w}~`); // array
-  variants.push(fuzzWords.join(" ")); // string version
-
-  for (let i = 1; i < fuzzWords.length; i++) {
-    if (
-      i === 1 ||
-      i === fuzzWords.length - 1 ||
-      i === 2 ||
-      i === fuzzWords.length - 2
-    ) {
-      const left = fuzzWords.slice(0, i).join(" ");
-      const right = fuzzWords.slice(i).join(" ");
-      variants.push(`artist:${left} AND recording:${right}`);
-      variants.push(`recording:${left} AND artist:${right}`);
-    }
-  }
-
-  console.log(variants);
-  return variants;
+  let searchQ = "";
+  const words = query
+    .toLowerCase()
+    .split(/\s+/)
+    .map((w) => {
+      if (w.length >= 5) {
+        return `${w}~`;
+      }
+      return w;
+    });
+  return words
+    .map((w) => {
+      return `(recording:${w} OR artist:${w})`;
+    })
+    .join(" AND ");
 }

@@ -35,6 +35,8 @@ function init() {
         release_date TEXT,
         cover_url TEXT
     )
+
+    
     `);
 }
 //id, title, artist, album, lengthMs, releaseDate, releaseGroupID

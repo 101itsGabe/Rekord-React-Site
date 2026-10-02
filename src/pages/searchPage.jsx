@@ -93,15 +93,6 @@ export function SearchPage({ setJSX }) {
         <div
           style={{ display: "flex", gap: 8, width: "90vw", borderRadius: 30 }}
         >
-          <select
-            value={searchType}
-            onChange={(e) => {
-              setType(e.target.value);
-            }}
-          >
-            <option value={"song"}>Song</option>
-            <option value={"artist"}>Artist</option>
-          </select>
           <input
             className="searchBar"
             value={searchStr}
