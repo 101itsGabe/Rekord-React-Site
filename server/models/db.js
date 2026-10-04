@@ -4,6 +4,7 @@ const db = new DatabaseSync("database.db");
 db.exec("PRAGMA foreign_keys = ON");
 
 function init() {
+  console.log;
   db.exec(`
     CREATE TABLE IF NOT EXISTS users(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -14,16 +15,13 @@ function init() {
         created_on TEXT DEFAULT CURRENT_TIMESTAMP
     );
 
-    CREATE TABLE IF NOT EXISTS playlist(
+    CREATE TABLE IF NOT EXISTS playlists(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        song_id TEXT,
-        user_id INTEGER,
-        username TEXT,
-        title TEXT,
-        artist TEXT,
-        album TEXT,
-        pic_url TEXT,
-        UNIQUE (user_id, song_id)
+        user_id INTEGER NOT NULL,
+        name TEXT NOT NULL,
+        description TEXT,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
     );
 
     CREATE TABLE IF NOT EXISTS songs(
@@ -33,10 +31,20 @@ function init() {
         artist_name TEXT,
         length_ms INTEGER,
         release_date TEXT,
-        cover_url TEXT
-    )
+        cover_url TEXT,
+        album TEXT,
+        release_id TEXT,
+        release_group_id TEXT
+    );
+    CREATE TABLE IF NOT EXISTS playlist_songs(
+        song_id TEXT NOT NULL REFERENCES songs(id) ON DELETE CASCADE,
+        playlist_id INTEGER NOT NULL REFERENCES playlists(id) ON DELETE CASCADE,
+        added_by INT REFERENCES user_id(id) ON DELETE SET NULL,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+        position INT,
+        PRIMARY KEY (playlist_id, song_id)
+    );
 
-    
     `);
 }
 //id, title, artist, album, lengthMs, releaseDate, releaseGroupID

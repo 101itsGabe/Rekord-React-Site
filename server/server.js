@@ -7,14 +7,15 @@ import {
   showSongs,
   showSongCount,
   checkSongDB,
-} from "./musicApi.js";
+} from "./models/musicApi.js";
 import {
   createUser,
   createGoogleUser,
   showUsers,
   getUserById,
   getUserByGID,
-} from "./models/users.js";
+} from "./models/usersApi.js";
+import { getPlaylists, addPlaylist } from "./models/playlistApi.js";
 import { OAuth2Client } from "google-auth-library";
 
 //Theses are the links that your site would use!!!!!
@@ -41,13 +42,14 @@ app.get("/api/artist/:query/:pageNum", async (req, res) => {
 });
 
 app.get("/api/song/:id", (req, res) => {
-  console.log(req.params.id);
+  //console.log(req.params.id);
   const song = checkSongDB(req.params.id);
-  console.log(song);
+  //console.log(song);
 });
 app.get("/api/song/:query/:pageNum", async (req, res) => {
   try {
     const data = await getSong(req.params.query, req.params.pageNum);
+    //console.log(data);
     return res.json(data);
   } catch (err) {
     console.error(err);
@@ -109,6 +111,19 @@ app.get("/api/getUser/:id", async (req, res) => {
   const user = getUserById(req.params.id);
   if (!user) return res.status(404).json({ error: "User not found" });
   res.json(user);
+});
+
+app.get("/api/user/:id/getPlaylists", (req, res) => {
+  //console.log("User id: " + req.params.id);
+  const data = getPlaylists(req.params.id);
+  //console.log(JSON.stringify(data));
+  res.json(data);
+});
+
+app.post("/api/user/:id/playlist", (req, res) => {
+  const { userID, name, song } = req.body;
+  const result = addPlaylist(userID, name, song);
+  res.status(201).json({ id: result.lastInsertRowid, name });
 });
 
 app.listen(3001, "0.0.0.0", () => console.log("Server Running"));

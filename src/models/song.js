@@ -5,6 +5,7 @@ export default class Song {
     title,
     artist,
     album,
+    releaseID,
     lengthMs,
     releaseDate,
     releaseGroupID,
@@ -16,6 +17,7 @@ export default class Song {
     this.lengthMs = lengthMs;
     this.releaseDate = releaseDate;
     this.releaseGroupID = releaseGroupID;
+    this.releaseID = releaseID;
   }
 
   // Build a Song from one item in data.recordings
@@ -25,9 +27,10 @@ export default class Song {
       title: rec.title,
       artist: rec["artist-credit"]?.[0]?.name ?? "Unknown artist",
       album: rec.releases?.[0]?.title ?? "Unknown album",
+      releaseGroupID: rec.releases?.[0]?.["release-group"]?.id ?? "",
+      releaseID: rec.releases?.[0]?.id ?? "",
       lengthMs: rec.length ?? null,
       releaseDate: rec["first-release-date"] ?? null,
-      releaseGroupID: rec.releases?.[0]?.["release-group"]?.id ?? null,
     });
   }
 

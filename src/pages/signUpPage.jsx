@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "../main.css";
 import googlePNG from "../pics/google.png";
-import { createUser, authGoogleUser } from "../api/authClient";
+import { createUser, authGoogleUser } from "../api/userClient";
 import { useUser } from "../components/userContext";
 import { GoogleLogin } from "@react-oauth/google";
 

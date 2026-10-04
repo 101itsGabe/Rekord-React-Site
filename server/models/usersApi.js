@@ -1,7 +1,4 @@
 import db from "./db.js";
-
-export default class User {}
-
 export function showUsers() {
   const allUsers = db.prepare("SELECT * FROM users").all();
   console.log(allUsers);

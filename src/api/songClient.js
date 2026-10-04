@@ -7,16 +7,16 @@ export async function getShowDetails(query) {
   const data = await response.json(); // ✅ unpack the real body first
   return data;
 };
-*/
 
+/*
 export async function getStartupShows() {
   const response = await fetch(`/api/shows/`);
   const data = await response.json();
   return data;
 }
+  */
 
 export async function showSQLSong(id) {
-  console.log("id: " + id);
   try {
     await fetch(`/api/song/${id}`);
   } catch (err) {
@@ -25,10 +25,18 @@ export async function showSQLSong(id) {
 }
 
 export async function getSong(query, pageNum) {
-  const response = await fetch(`/api/song/${query}/${pageNum}`);
-  const data = await response.json();
-  //This would have to change once i start pulling from databse not api
-  return data.map((rec) => Song.fromApi(rec));
+  try {
+    const response = await fetch(`/api/song/${query}/${pageNum}`);
+    const data = await response.json();
+    //console.log(data);
+    //This would have to change once i start pulling from databse not api
+    const convertedSongs = data.map((rec) => Song.fromApi(rec));
+    //console.log("Converted Songs");
+    //console.log(convertedSongs);
+    return convertedSongs;
+  } catch (err) {
+    console.error(err.message);
+  }
 }
 
 export async function getArtist(query, pageNum) {
@@ -48,4 +56,4 @@ export async function showSongCount() {
     console.log(err.message);
   }
 }
-//User and Auth
+//User and Auth functions

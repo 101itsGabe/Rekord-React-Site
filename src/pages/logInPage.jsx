@@ -1,7 +1,7 @@
-import { createUser } from "../api/authClient";
-import { showUsers } from "../api/authClient";
+import { createUser } from "../api/userClient";
+import { showUsers } from "../api/userClient";
 import { useUser } from "../components/userContext";
-import { getUser, authGoogleUser } from "../api/authClient";
+import { getUser, authGoogleUser } from "../api/userClient";
 import { GoogleLogin } from "@react-oauth/google";
 
 export function LogIn({ setPage }) {

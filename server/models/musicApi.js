@@ -1,11 +1,9 @@
-import db from "./models/db.js";
-import Fuse from "fuse.js";
+import db from "./db.js";
 export async function getSong(query, pageNum) {
   const newQ = newQuery(query);
   const baseURL = "https://musicbrainz.org/ws/2/";
   const offset = pageNum * 10;
   const seen = new Map();
-  console.log(newQ);
 
   //Once db is set up check by song title or artist or both
   //console.log("newQ Length: " + newQ.length);
@@ -36,61 +34,7 @@ export async function getSong(query, pageNum) {
   }
 
   const sorted = [...seen.values()].sort((a, b) => b.score - a.score);
-  console.log(sorted.map((x) => x.title + " " + x["artist-credit"][0].name));
   return sorted;
-  /*
-
-    console.log(
-    "\n",
-    [...seen.values()].map((x) => x.title + " " + x["artist-credit"][0].name),
-  );
-
-  const fuseObj = sorted.map((s) => ({
-    id: s.id,
-    artist: s["artist-credit"]?.[0]?.name ?? "",
-    title: s.title,
-    raw: s,
-  }));
-
-  const norm = [];
-  const firstStr = newQ.variants[0].toLowerCase().trim().replace(/~\dg, "");
-  lrPairs.map((p) => {
-    p.left = p.left.toLowerCase().trim().replace(/~\d/g, "");
-    p.right = p.right.toLowerCase().trim().replace(/~\d/g, "");
-    newQ.variants[0];
-    //pushin p
-    norm.push(p);
-  });
-  const fuseQuery = [];
-  const finalSong = [];
-  const fuzzyQueries = new Fuse(fuseObj, {
-    keys: ["artist", "title"],
-    threshold: 0.25,
-    includeScore: true,
-    ignoreDiacritics: true,
-  });
-  for (const { left, right } of norm) {
-    fuseQuery.push(
-      { $and: [{ artist: left }, { title: right }] },
-      { $and: [{ artist: right }, { title: left }] },
-    );
-  }
-
-  console.log("\n\n FuzzyQuery Search \n\n");
-
-  console.log(fuzzyQueries.search({ title: firstStr }));
-  for (const q of fuseQuery) {
-    console.log(fuzzyQueries.search(q));
-  }
-  //console.log(fuzzyQueries.search({ artist: norm[0].right }));
-  /*
-  for (const q of fuseQuery) {
-    //console.log(q);
-    for (const song of fuzzyQueries.search(q)) {
-      console.log(song);
-    }
-  }
-*/
 }
 
 export function checkSongDB(id) {
@@ -103,13 +47,14 @@ export function showSongCount() {
 
 export function addSongToDB(song) {
   const releaseId = song.releases?.[0]?.id;
+  //console.log(song);
   const coverUrl = releaseId
     ? `https://coverartarchive.org/release/${releaseId}/front-250`
     : null;
   db.prepare(
     `
-      INSERT OR IGNORE INTO songs(id, title, artist_id, artist_name, length_ms, release_date, cover_url)
-      VALUES (@id, @title, @artist_id, @artist_name, @length_ms, @release_date, @cover_url)
+      INSERT OR IGNORE INTO songs(id, title, artist_id, artist_name, length_ms, release_date, cover_url, album, release_id, release_group_id)
+      VALUES (@id, @title, @artist_id, @artist_name, @length_ms, @release_date, @cover_url, @album, @release_id, @release_group_id)
     `,
   ).run({
     id: song.id,
@@ -119,7 +64,10 @@ export function addSongToDB(song) {
     length_ms: song.length ?? null,
     release_date:
       song["first-release-date"] || song.releases?.[0]?.date || null,
-    cover_url: coverUrl,
+    cover_url: coverUrl ?? null,
+    album: song["releases"]?.[0].title || null,
+    release_id: song["releases"]?.[0].id ?? "",
+    release_group_id: song.releases?.[0]?.["release-group"]?.id ?? "",
   });
 }
 
@@ -160,7 +108,7 @@ export function newQuery(query) {
     .toLowerCase()
     .split(/\s+/)
     .map((w) => {
-      if (w.length >= 5) {
+      if (w.length >= 2) {
         return `${w}~`;
       }
       return w;

@@ -1,10 +1,16 @@
-import { useState } from "react";
-import { getArtist, getSong, showSongs, showSongCount } from "../api/apiClient";
+import { useState, useEffect } from "react";
+import {
+  getArtist,
+  getSong,
+  showSongs,
+  showSongCount,
+} from "../api/songClient";
 import * as Spinners from "react-spinners";
 import "../main.css";
 import pic from "../pics/profilePic.jpeg";
 import { SongArr } from "../components/songComponent.jsx";
 import { ArtistArr } from "../components/artistComponent.jsx";
+import { PlaylistDialog } from "../components/playlistComponent.jsx";
 import { useUser } from "../components/userContext";
 
 export function SearchPage({ setJSX }) {
@@ -14,8 +20,14 @@ export function SearchPage({ setJSX }) {
   const [pageNum, setPage] = useState(0);
   const [loading, setLoading] = useState(false);
   const [searchType, setType] = useState("song");
+  const [showPopup, setPopup] = useState(false);
   const { user } = useUser();
 
+  useEffect(() => {
+    if (showPopup === true) {
+      console.log("its true");
+    }
+  });
   const handleSongCount = async () => {
     try {
       await showSongCount();
@@ -41,6 +53,7 @@ export function SearchPage({ setJSX }) {
       } else if (searchType === "artist") {
         data = await getArtist(searchStr, 0);
       }
+      console.log(data);
       setArr(data);
       setLoading(false);
     } catch (err) {
@@ -119,10 +132,18 @@ export function SearchPage({ setJSX }) {
             <Spinners.BounceLoader color="#707ba6" size={60} padding={20} />
           </div>
         ) : searchType === "song" ? (
-          <SongArr searchArr={searchArr} />
+          <SongArr searchArr={searchArr} setPopup={setPopup} />
         ) : (
           <ArtistArr searchArr={searchArr} />
         )}
+        {showPopup ? (
+          <PlaylistDialog
+            user={user}
+            onClose={() => {
+              setPopup(false);
+            }}
+          />
+        ) : null}
         <div style={{ paddingBottom: 30 }}>
           <button onClick={() => handlePage(false)} disabled={pageNum === 0}>
             Back

@@ -22,7 +22,28 @@ export async function showUsers() {
   await fetch("/api/showUsers");
 }
 export async function getUser(id) {
-  console.log("inside authclient getUser");
+  //console.log("inside authclient getUser");
   const res = await fetch(`/api/getUser/${id}`);
   return res.json();
+}
+
+export async function getPlaylists(id) {
+  const res = await fetch(`/api/user/${id}/getPlaylists`);
+  //console.log("inside getPlaylists");
+  //console.log(JSON.stringify(res));
+  return res.json();
+}
+
+export async function addPlaylist(userID, name, song = null) {
+  console.log(userID);
+  const res = await fetch(`/api/user/${userID}/playlist`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      userID: userID,
+      name: name,
+    }),
+  });
+  if (!res.ok) throw new Error("Could not create Playlist");
+  return await res.json();
 }

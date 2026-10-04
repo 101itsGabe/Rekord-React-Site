@@ -102,19 +102,17 @@
 }
 
 .song-div {
-  .song-div {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 16px;
-    box-sizing: border-box;
-    height: 100%;
-    /* keep your background, border, radius, transition */
-  }
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 100%;
+  /* keep your background, border, radius, transition */
   background: #242323;
   border: 3px solid #21a2ca;
   border-radius: 12px;
   transition:
+    background 0.2s,
     transform 0.2s,
     box-shadow 0.2s;
 }
@@ -142,13 +140,90 @@
   align-items: flex-start;
   gap: 4px;
   overflow-wrap: break-word;
-  padding: 5px;
+  padding: 3px;
   font-family:
     "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
     "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
 }
 
-.song-div-text button {
-  max-width: 100%;
-  white-space: normal;
+.song-btn-column {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.song-div-button {
+  flex-shrink: 0;
+  margin-right: 12px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: #21a2ca;
+  border: none;
+  border-radius: 999px; /* pill shape */
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.15s,
+    box-shadow 0.2s;
+}
+
+.song-div-button:hover {
+  background: #2bb8e3;
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(33, 162, 202, 0.7);
+}
+
+.song-div-button:active {
+  transform: scale(0.97);
+}
+
+.song-div-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.playlist-select {
+  border-radius: 30px;
+}
+.playlist-dialog {
+  width: min(420px, 90vw);
+  padding: 20px;
+  color: #fff;
+  background: #242323;
+  opacity: 0.8;
+  border: 3px solid #21a2ca;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(15, 112, 142, 0.4);
+}
+
+.playlist-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+}
+
+.playlist-text {
+  padding: 10px;
+  border-radius: 15px;
+}
+
+.playlist-add-btn {
+  color: #fff;
+  font-family: inherit;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  border: none;
+  background: #21a2ca;
+  border-radius: 15px;
+}
+
+.playlist-cancel-btn {
+  color: #fff;
+  font-family: inherit;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  border: none;
+  background: #1f282b;
+  border-radius: 15px;
 }
