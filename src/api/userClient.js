@@ -27,15 +27,24 @@ export async function getUser(id) {
   return res.json();
 }
 
-export async function getPlaylists(id) {
-  const res = await fetch(`/api/user/${id}/getPlaylists`);
+export async function getPlaylists(userID) {
+  const res = await fetch(`/api/user/${userID}/getPlaylists`);
   //console.log("inside getPlaylists");
   //console.log(JSON.stringify(res));
   return res.json();
 }
 
+export async function getPlaylist(userID, playlistID) {
+  const res = await fetch(`/api/user/${userID}/playlist/${playlistID}`);
+  return res.json();
+}
+
+export async function getPlaylistSongs(playlistID) {
+  const res = await fetch(`/api/${playlistID}/songs`);
+  return res.json();
+}
+
 export async function addPlaylist(userID, name, song = null) {
-  console.log(userID);
   const res = await fetch(`/api/user/${userID}/playlist`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -46,4 +55,23 @@ export async function addPlaylist(userID, name, song = null) {
   });
   if (!res.ok) throw new Error("Could not create Playlist");
   return await res.json();
+}
+
+export async function addSongToPlaylist({ userID, playlistID, songID }) {
+  console.log(
+    "song: " + songID + ", plsylist: " + playlistID + ", user: " + userID,
+  );
+  const res = await fetch(
+    `/api/user/${userID}/addSongToPlaylist/${playlistID}/${songID}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        userID: userID,
+        playlistID: playlistID,
+        songID: songID,
+      }),
+    },
+  );
+  if (!res.ok) throw new Error("Could not add song to playlist");
 }

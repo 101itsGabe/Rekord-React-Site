@@ -5,7 +5,7 @@ import { createUser, authGoogleUser } from "../api/userClient";
 import { useUser } from "../components/userContext";
 import { GoogleLogin } from "@react-oauth/google";
 
-export function SignUp({ setPage }) {
+export function SignUp() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const { setUser } = useUser();

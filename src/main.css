@@ -13,7 +13,7 @@
   font-size: 30px;
 }
 .user-profile {
-  border-radius: 30%;
+  border-radius: 50px;
   width: 150px;
   height: 150px;
 }
@@ -185,7 +185,16 @@
 }
 
 .playlist-select {
+  margin-right: 12px;
+  padding: 4px 12px;
   border-radius: 30px;
+  max-width: 175px;
+}
+.playlist-select,
+::picker(select) {
+  appearance: base-select;
+  max-width: 175px;
+  font-size: 14px;
 }
 .playlist-dialog {
   width: min(420px, 90vw);
@@ -226,4 +235,17 @@
   border: none;
   background: #1f282b;
   border-radius: 15px;
+}
+
+.playlist-card {
+  border-radius: 15px;
+}
+
+.playlist-card > text {
+  color: black;
+}
+
+.playlist-card > img {
+  width: 100px;
+  height: 100px;
 }

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, Text } from "react";
 import {
   getArtist,
   getSong,
@@ -10,10 +10,13 @@ import "../main.css";
 import pic from "../pics/profilePic.jpeg";
 import { SongArr } from "../components/songComponent.jsx";
 import { ArtistArr } from "../components/artistComponent.jsx";
-import { PlaylistDialog } from "../components/playlistComponent.jsx";
+import { PlaylistDialog } from "../components/addPlaylistComponent.jsx";
 import { useUser } from "../components/userContext";
+import { Route, Routes, useNavigate } from "react-router-dom";
+import { UserPage } from "./userPage";
 
-export function SearchPage({ setJSX }) {
+export function SearchPage() {
+  const navigate = useNavigate();
   const [searchStr, setSearch] = useState("");
   const [searchArr, setArr] = useState([]);
   const [error, setErr] = useState("");
@@ -24,8 +27,8 @@ export function SearchPage({ setJSX }) {
   const { user } = useUser();
 
   useEffect(() => {
-    if (showPopup === true) {
-      console.log("its true");
+    if (!user) {
+      throw new Error("User is null");
     }
   });
   const handleSongCount = async () => {
@@ -84,7 +87,7 @@ export function SearchPage({ setJSX }) {
   };
 
   const goToUser = () => {
-    setJSX(2);
+    navigate(`/user/${user.id}`);
   };
 
   return (

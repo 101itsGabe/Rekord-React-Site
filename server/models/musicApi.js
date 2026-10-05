@@ -7,6 +7,9 @@ export async function getSong(query, pageNum) {
 
   //Once db is set up check by song title or artist or both
   //console.log("newQ Length: " + newQ.length);
+  const result = checkSongByQuery();
+  console.log("Getting song by query");
+  console.log(result);
   const url =
     baseURL +
     `recording?query=${encodeURIComponent(newQ)}&limit=50&offset=${offset}&fmt=json`;
@@ -77,6 +80,8 @@ export function checkSongByQuery(query) {
       `
     SELECT * FROM songs
     WHERE title LIKE ?
+    OR artist_name LIKE ?
+    OR (title LIKE ? AND artist_name LIKE ?)
     ORDER BY title
     LIMIT 10
   `,

@@ -15,7 +15,13 @@ import {
   getUserById,
   getUserByGID,
 } from "./models/usersApi.js";
-import { getPlaylists, addPlaylist } from "./models/playlistApi.js";
+import {
+  getPlaylists,
+  addPlaylist,
+  getPlaylist,
+  getPlaylistSongs,
+  addSongToPlaylist,
+} from "./models/playlistApi.js";
 import { OAuth2Client } from "google-auth-library";
 
 //Theses are the links that your site would use!!!!!
@@ -120,10 +126,31 @@ app.get("/api/user/:id/getPlaylists", (req, res) => {
   res.json(data);
 });
 
-app.post("/api/user/:id/playlist", (req, res) => {
+app.post("/api/user/:userID/playlist", (req, res) => {
   const { userID, name, song } = req.body;
   const result = addPlaylist(userID, name, song);
   res.status(201).json({ id: result.lastInsertRowid, name });
 });
+
+app.get("/api/user/:userID/playlist/:playlistID", (req, res) => {
+  const result = getPlaylist(req.params.playlistID);
+  res.json(result);
+});
+
+app.get("/api/:playlistID/songs", (req, res) => {
+  const result = getPlaylistSongs(req.params.playlistID);
+  //console.log(JSON.stringify(result));
+  res.json(result);
+});
+
+app.post(
+  "/api/user/:userID/addSongToPlaylist/:playlistID/:songID",
+  (req, res) => {
+    const { userID, playlistID, songID } = req.params;
+    //console.log(req.params);
+    const result = addSongToPlaylist(songID, playlistID, userID);
+    res.json(result);
+  },
+);
 
 app.listen(3001, "0.0.0.0", () => console.log("Server Running"));

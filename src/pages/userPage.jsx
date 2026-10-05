@@ -1,7 +1,8 @@
 import { useUser } from "../components/userContext";
 import profile from "../pics/profile.png";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Text } from "react";
 import { getPlaylists } from "../api/userClient";
+import { PlaylistList } from "../components/playlistListComponent.jsx";
 
 export function UserPage({}) {
   const { user } = useUser();
@@ -10,9 +11,7 @@ export function UserPage({}) {
   useEffect(() => {
     async function run() {
       try {
-        console.log(user.id);
         const arr = await getPlaylists(user.id);
-        console.log(arr);
         setPlaylists(arr);
       } catch (err) {
         console.log(err.message);
@@ -31,13 +30,7 @@ export function UserPage({}) {
           referrerPolicy="no-referrer"
         />
       </div>
-      <ul className="song-list">
-        {playlists.map((obj) => (
-          <li key={obj.id}>
-            <text>{obj.name}</text>
-          </li>
-        ))}
-      </ul>
+      <PlaylistList playlists={playlists} />
     </div>
   );
 }

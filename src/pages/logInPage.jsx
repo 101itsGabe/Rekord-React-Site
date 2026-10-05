@@ -3,27 +3,30 @@ import { showUsers } from "../api/userClient";
 import { useUser } from "../components/userContext";
 import { getUser, authGoogleUser } from "../api/userClient";
 import { GoogleLogin } from "@react-oauth/google";
+import { Link, Routes, Route, useNavigate } from "react-router-dom";
+import { SearchPage } from "./searchPage";
+import { useEffect, useState, Text } from "react";
 
-export function LogIn({ setPage }) {
+export function LogIn() {
+  const navigate = useNavigate();
   const { setUser } = useUser();
-  function handleSignUp() {
-    setPage(3);
-  }
+  function handleSignUp() {}
 
   async function handleGoogleLogin(credential) {
     try {
       const user = await authGoogleUser(credential);
+      if (!user) {
+        throw new Error("User is null");
+      }
       setUser(user);
-      setPage(0);
     } catch (err) {
       console.log(err.message);
-      throw Error(err);
     }
   }
+
   async function handleLogIn() {
     console.log("Logging in");
     setUser(await getUser(1));
-    setPage(2);
   }
 
   return (

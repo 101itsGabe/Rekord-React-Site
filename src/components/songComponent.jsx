@@ -1,7 +1,7 @@
 import { showSQLSong } from "../api/songClient.js";
-import { getPlaylists } from "../api/userClient.js";
+import { getPlaylists, addSongToPlaylist } from "../api/userClient.js";
 import noCvr from "../pics/noCvr.png";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Text } from "react";
 import { BarLoader } from "react-spinners";
 import { useUser } from "../components/userContext";
 
@@ -20,7 +20,7 @@ export function SongArr({ searchArr, setPopup }) {
       setPlaylists(Array.isArray(data) ? data : []);
     }
     load();
-  }, [user]);
+  }, [user, curPlaylist]);
   const handleSQL = async (song) => {
     try {
       //console.log(song);
@@ -35,8 +35,18 @@ export function SongArr({ searchArr, setPopup }) {
     setDropDown(true);
   };
 
-  const handleAddSong = (song) => {
-    setDropDown(false);
+  const handleAddSong = async (song) => {
+    try {
+      //console.log(song, curPlaylist);
+      await addSongToPlaylist({
+        userID: user.id,
+        playlistID: curPlaylist,
+        songID: song.id,
+      });
+      setDropDown(false);
+    } catch (err) {
+      console.log(err.message);
+    }
   };
   return (
     <ul className="song-list">
@@ -74,31 +84,30 @@ export function SongArr({ searchArr, setPopup }) {
                 Add To Playlist
               </button>
               {curSong?.id === obj.id && showDropDown ? (
-                <div>
-                  <select
-                    className="playlist-select"
-                    value=""
-                    onChange={(e) => {
-                      setPlaylist(e.target.value);
-                      if (curPlaylist === "new-playlist") {
-                        //console.log("Adding");
-                        setPopup(true);
-                      } else {
-                        handleAddSong(obj);
-                      }
-                    }}
-                  >
-                    <option value="" disabled>
-                      Select a playlist
+                <select
+                  className="playlist-select"
+                  value=""
+                  onChange={(e) => {
+                    setPlaylist(e.target.value);
+                    console.log(JSON.stringify(e.target.value));
+                    if (curPlaylist === "-1") {
+                      console.log("Adding new playlist");
+                      setPopup(true);
+                    } else {
+                      handleAddSong(curSong);
+                    }
+                  }}
+                >
+                  <option value="" disabled>
+                    Select a playlist
+                  </option>
+                  {playlists.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}
                     </option>
-                    {playlists.map((p) => (
-                      <option key={p.id} value={p.name}>
-                        {p.name}
-                      </option>
-                    ))}
-                    <option value="new-playlist">+ Add New Playlist</option>
-                  </select>
-                </div>
+                  ))}
+                  <option value="-1">+ Add New Playlist</option>
+                </select>
               ) : null}
             </div>
           </div>

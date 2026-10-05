@@ -39,7 +39,7 @@ function init() {
     CREATE TABLE IF NOT EXISTS playlist_songs(
         song_id TEXT NOT NULL REFERENCES songs(id) ON DELETE CASCADE,
         playlist_id INTEGER NOT NULL REFERENCES playlists(id) ON DELETE CASCADE,
-        added_by INT REFERENCES user_id(id) ON DELETE SET NULL,
+        added_by INT REFERENCES users(id) ON DELETE SET NULL,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP,
         position INT,
         PRIMARY KEY (playlist_id, song_id)

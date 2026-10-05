@@ -1,4 +1,5 @@
 import db from "./db.js";
+import { checkSongDB } from "./musicApi.js";
 
 export function getPlaylists(id) {
   const res = db.prepare(`SELECT * FROM playlists WHERE user_id = ?`).all(id);
@@ -25,4 +26,35 @@ export function addPlaylist(userID, name, song = null) {
   return res;
 }
 
-export async function addSong({ songID, playlistID, userID }) {}
+export function getPlaylist(playlistID) {
+  const res = db.prepare(`SELECT * FROM playlists WHERE id =?`).get(playlistID);
+  return res;
+}
+
+export function getPlaylistSongs(playlistID) {
+  const songs = db
+    .prepare(`SELECT * FROM playlist_songs WHERE playlist_id = ?`)
+    .all(playlistID);
+  const result = [];
+  for (const s of songs) {
+    console.log(s);
+    const song = checkSongDB(s.song_id);
+    console.log(song);
+  }
+  return result;
+}
+
+export function addSongToPlaylist(songID, playlistID, userID) {
+  console.log("inside adding song to playlist");
+  console.log(
+    "song: " + songID + "plsylist: " + playlistID + " user: " + userID,
+  );
+  return db
+    .prepare(
+      `INSERT INTO playlist_songs(song_id, playlist_id, added_by)
+       VALUES (@song_id, @playlist_id, @added_by)`,
+    )
+    .run({ song_id: songID, playlist_id: playlistID, added_by: userID });
+
+  console.log(res);
+}
