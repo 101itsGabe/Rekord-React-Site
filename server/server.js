@@ -22,6 +22,7 @@ import {
   getPlaylistSongs,
   addSongToPlaylist,
 } from "./models/playlistApi.js";
+import { uploadIMG } from "./models/cloudinaryApi.js";
 import { OAuth2Client } from "google-auth-library";
 
 //Theses are the links that your site would use!!!!!
@@ -139,7 +140,6 @@ app.get("/api/user/:userID/playlist/:playlistID", (req, res) => {
 
 app.get("/api/:playlistID/songs", (req, res) => {
   const result = getPlaylistSongs(req.params.playlistID);
-  //console.log(JSON.stringify(result));
   res.json(result);
 });
 
@@ -150,6 +150,18 @@ app.post(
     //console.log(req.params);
     const result = addSongToPlaylist(songID, playlistID, userID);
     res.json(result);
+  },
+);
+
+app.post(
+  "/api/user/:userID/playlist/:playlistID/cover",
+  upload.single("cover"),
+  async (req, res) => {
+    try {
+      await uploadIMG();
+    } catch (err) {
+      console.log(err.message);
+    }
   },
 );
 

@@ -1,7 +1,7 @@
 /*background-color: #282c34;*/
 
 .user-page-background {
-  background-color: #282c34;
+  background-color: black;
   min-height: 100vh;
   display: flex;
   flex-direction: column;

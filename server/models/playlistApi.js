@@ -33,28 +33,23 @@ export function getPlaylist(playlistID) {
 
 export function getPlaylistSongs(playlistID) {
   const songs = db
-    .prepare(`SELECT * FROM playlist_songs WHERE playlist_id = ?`)
+    .prepare(
+      `SELECT * FROM playlist_songs WHERE playlist_id = ? ORDER BY created_at ASC`,
+    )
     .all(playlistID);
   const result = [];
   for (const s of songs) {
-    console.log(s);
     const song = checkSongDB(s.song_id);
-    console.log(song);
+    result.push(song);
   }
   return result;
 }
 
 export function addSongToPlaylist(songID, playlistID, userID) {
-  console.log("inside adding song to playlist");
-  console.log(
-    "song: " + songID + "plsylist: " + playlistID + " user: " + userID,
-  );
   return db
     .prepare(
       `INSERT INTO playlist_songs(song_id, playlist_id, added_by)
        VALUES (@song_id, @playlist_id, @added_by)`,
     )
     .run({ song_id: songID, playlist_id: playlistID, added_by: userID });
-
-  console.log(res);
 }

@@ -59,7 +59,7 @@ export async function addPlaylist(userID, name, song = null) {
 
 export async function addSongToPlaylist({ userID, playlistID, songID }) {
   console.log(
-    "song: " + songID + ", plsylist: " + playlistID + ", user: " + userID,
+    "song: " + songID + ", playlist: " + playlistID + ", user: " + userID,
   );
   const res = await fetch(
     `/api/user/${userID}/addSongToPlaylist/${playlistID}/${songID}`,
@@ -74,4 +74,17 @@ export async function addSongToPlaylist({ userID, playlistID, songID }) {
     },
   );
   if (!res.ok) throw new Error("Could not add song to playlist");
+}
+
+export async function uploadPlaylistCover(userID, playlistID, file) {
+  const formData = new FormData();
+  formData.append("cover", file);
+
+  const res = await fetch(`/api/user/${userID}/playlist/${playlistID}/cover`, {
+    method: "POST",
+    body: formData,
+  });
+
+  if (!res.ok) throw new Error("Upload Failed");
+  return res.json();
 }

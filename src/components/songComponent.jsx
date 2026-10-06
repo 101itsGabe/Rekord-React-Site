@@ -1,7 +1,7 @@
 import { showSQLSong } from "../api/songClient.js";
 import { getPlaylists, addSongToPlaylist } from "../api/userClient.js";
 import noCvr from "../pics/noCvr.png";
-import { useState, useEffect, Text } from "react";
+import { useState, useEffect, Text, useCallback } from "react";
 import { BarLoader } from "react-spinners";
 import { useUser } from "../components/userContext";
 
@@ -35,12 +35,11 @@ export function SongArr({ searchArr, setPopup }) {
     setDropDown(true);
   };
 
-  const handleAddSong = async (song) => {
+  const handleAddSong = async (song, playlistID) => {
     try {
-      //console.log(song, curPlaylist);
       await addSongToPlaylist({
         userID: user.id,
-        playlistID: curPlaylist,
+        playlistID: playlistID,
         songID: song.id,
       });
       setDropDown(false);
@@ -88,13 +87,13 @@ export function SongArr({ searchArr, setPopup }) {
                   className="playlist-select"
                   value=""
                   onChange={(e) => {
-                    setPlaylist(e.target.value);
-                    console.log(JSON.stringify(e.target.value));
+                    const v = e.target.value;
+                    setPlaylist(v);
                     if (curPlaylist === "-1") {
                       console.log("Adding new playlist");
                       setPopup(true);
                     } else {
-                      handleAddSong(curSong);
+                      handleAddSong(curSong, v);
                     }
                   }}
                 >
