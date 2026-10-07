@@ -58,9 +58,6 @@ export async function addPlaylist(userID, name, song = null) {
 }
 
 export async function addSongToPlaylist({ userID, playlistID, songID }) {
-  console.log(
-    "song: " + songID + ", playlist: " + playlistID + ", user: " + userID,
-  );
   const res = await fetch(
     `/api/user/${userID}/addSongToPlaylist/${playlistID}/${songID}`,
     {

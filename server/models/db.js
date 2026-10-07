@@ -21,6 +21,7 @@ function init() {
         name TEXT NOT NULL,
         description TEXT,
         cover_url TEXT,
+        song_amount INTEGER
         created_at TEXT DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
     );

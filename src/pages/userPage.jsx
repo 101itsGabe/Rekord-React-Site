@@ -9,6 +9,7 @@ export function UserPage({}) {
   const { user } = useUser();
   const [playlists, setPlaylists] = useState([]);
   const [showPopup, setPopup] = useState(false);
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     let ran = false;
@@ -35,6 +36,12 @@ export function UserPage({}) {
           src={user.pic_url || profile}
           referrerPolicy="no-referrer"
         />
+      </div>
+      <div className="user-tabs">
+        <span onClick={() => setPage(1)}>Reviews</span>
+        <span onClick={() => setPage(2)}>Playlists</span>
+        <span>THe Friends we made along the way</span>
+        <span>Tab 4</span>
       </div>
       <button
         onClick={() => {

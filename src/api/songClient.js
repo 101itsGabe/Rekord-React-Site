@@ -50,6 +50,7 @@ export async function showSongs() {
 }
 
 export async function showSongCount() {
+  console.log("Inside Show Function");
   try {
     await fetch("/api/showSongCount");
   } catch (err) {

@@ -1,15 +1,14 @@
 import db from "./db.js";
+
+const baseURL = "https://musicbrainz.org/ws/2/";
+
 export async function getSong(query, pageNum) {
   const newQ = newQuery(query);
-  const baseURL = "https://musicbrainz.org/ws/2/";
+  //const baseURL = "https://musicbrainz.org/ws/2/";
   const offset = pageNum * 10;
   const seen = new Map();
-
-  //Once db is set up check by song title or artist or both
-  //console.log("newQ Length: " + newQ.length);
-  const result = checkSongByQuery();
-  console.log("Getting song by query");
-  console.log(result);
+  const result = checkSongByQuery(query);
+  console.log(newQ);
   const url =
     baseURL +
     `recording?query=${encodeURIComponent(newQ)}&limit=50&offset=${offset}&fmt=json`;
@@ -39,6 +38,8 @@ export async function getSong(query, pageNum) {
   const sorted = [...seen.values()].sort((a, b) => b.score - a.score);
   return sorted;
 }
+
+export function getAlbum() {}
 
 export function checkSongDB(id) {
   return db.prepare(`SELECT * FROM songs WHERE id = ?`).get(id);
@@ -75,21 +76,31 @@ export function addSongToDB(song) {
 }
 
 export function checkSongByQuery(query) {
-  return db
+  //The g at the end is global finds every match
+  const newQ = query.replace(/['’`]/g, "");
+  const words = newQ.split(/\s+/);
+  const clean = `(REPLACE(REPLACE(title, '''', ''), '’', '') LIKE ?)`;
+  const conditions = [];
+  const params = [];
+
+  for (const word of words) {
+    conditions.push(`(${clean} OR artist_name LIKE ?)`);
+    params.push(`%${word}%`, `%${word}%`);
+  }
+  let sqlQ = conditions.join(" AND ");
+  const res = db
     .prepare(
-      `
-    SELECT * FROM songs
-    WHERE title LIKE ?
-    OR artist_name LIKE ?
-    OR (title LIKE ? AND artist_name LIKE ?)
-    ORDER BY title
-    LIMIT 10
-  `,
+      `SELECT title, artist_name FROM songs
+      WHERE ${sqlQ}
+    `,
     )
-    .all(`%${query}%`);
+    .all(...params);
+  console.log("Checking song by query");
+  console.log(res);
+  return res;
 }
 export function showSongs() {
-  console.log(db.prepare(`SELECT * FROM songs`).all());
+  console.log(db.prepare(`SELECT title, artist_name FROM songs`).all());
 }
 export async function getArtist(query, pageNum) {
   const baseURL = "https://musicbrainz.org/ws/2/";
@@ -108,7 +119,6 @@ export async function getArtist(query, pageNum) {
 }
 
 export function newQuery(query) {
-  let searchQ = "";
   const words = query
     .toLowerCase()
     .split(/\s+/)

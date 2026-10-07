@@ -44,8 +44,13 @@ export function PlaylistPage() {
 
   const onFileUpload = async () => {
     if (!selectedFile) return;
-    uploadPlaylistCover(user.id, playlist.id, selectedFile);
-    setPlaylist(await getPlaylist(params.userId, params.playlistId));
+    try {
+      const res = await uploadPlaylistCover(user.id, playlist.id, selectedFile);
+      setPlaylist((p) => ({ ...p, cover_url: res.cover_url }));
+      setFile(null);
+    } catch (err) {
+      console.log(err.message);
+    }
   };
   return (
     <div>

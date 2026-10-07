@@ -24,6 +24,23 @@
   gap: 12px;
   padding: 10px;
 }
+
+.user-tabs {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 10px;
+}
+.user-tabs > span {
+  color: white;
+  font-size: 12px;
+  padding: 5px;
+  border-radius: 15px;
+}
+.user-tabs > span:hover {
+  background-color: #21a2ca;
+}
 .searchBar {
   flex: 1;
   padding: 12px;
