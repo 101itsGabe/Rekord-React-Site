@@ -20,6 +20,7 @@ function init() {
         user_id INTEGER NOT NULL,
         name TEXT NOT NULL,
         description TEXT,
+        cover_url TEXT,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
     );

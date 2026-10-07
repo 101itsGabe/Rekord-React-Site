@@ -77,6 +77,7 @@ export async function addSongToPlaylist({ userID, playlistID, songID }) {
 }
 
 export async function uploadPlaylistCover(userID, playlistID, file) {
+  console.log("da file: " + file.name);
   const formData = new FormData();
   formData.append("cover", file);
 

@@ -1,4 +1,8 @@
-import { getPlaylist, getPlaylistSongs } from "../api/userClient";
+import {
+  getPlaylist,
+  getPlaylistSongs,
+  uploadPlaylistCover,
+} from "../api/userClient";
 import { useState, useEffect, Text } from "react";
 import { useParams } from "react-router-dom";
 import { useUser } from "../components/userContext";
@@ -38,7 +42,11 @@ export function PlaylistPage() {
     return () => URL.revokeObjectURL(url);
   }, [params, selectedFile]);
 
-  const onFileUpload = () => {};
+  const onFileUpload = async () => {
+    if (!selectedFile) return;
+    uploadPlaylistCover(user.id, playlist.id, selectedFile);
+    setPlaylist(await getPlaylist(params.userId, params.playlistId));
+  };
   return (
     <div>
       <div>
@@ -52,7 +60,7 @@ export function PlaylistPage() {
                   padding: 10,
                   borderRadius: 15,
                 }}
-                src={noCvr}
+                src={playlist.cover_url || noCvr}
               />
               <span style={{ fontSize: 24, paddingTop: 50 }}>
                 {playlist.name}

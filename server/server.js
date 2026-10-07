@@ -22,6 +22,7 @@ import {
   getPlaylistSongs,
   addSongToPlaylist,
 } from "./models/playlistApi.js";
+import multer from "multer";
 import { uploadIMG } from "./models/cloudinaryApi.js";
 import { OAuth2Client } from "google-auth-library";
 
@@ -30,6 +31,11 @@ import { OAuth2Client } from "google-auth-library";
   ex. http://localhost:3001/api/auth?email=manngabe@gmail.com&username=Gabe&pic=picurl
 */
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+const upload = multer({
+  dest: "/tmp",
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => cb(null, file.mimetype.startsWith("image/")),
+});
 
 const app = express();
 app.use(express.json());
@@ -158,9 +164,12 @@ app.post(
   upload.single("cover"),
   async (req, res) => {
     try {
-      await uploadIMG();
+      if (!req.file) return res.status(400).json({ error: "No file" });
+      const result = await uploadIMG(req.params.playlistID, req.file.path);
+      res.json(result);
     } catch (err) {
       console.log(err.message);
+      res.status(500).json({ error: "Upload Fialed" });
     }
   },
 );

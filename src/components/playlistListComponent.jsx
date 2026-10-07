@@ -22,7 +22,7 @@ export function PlaylistList({ playlists }) {
                 goToPlaylistPage(obj);
               }}
             >
-              <img src={noCvr} />
+              <img style={{ borderRadius: 15 }} src={obj.cover_url || noCvr} />
               <text>{obj.name}</text>
             </button>
           </li>
