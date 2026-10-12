@@ -42,3 +42,16 @@ export function getUserByEmail(email) {
 export function getUserByGID(id) {
   return db.prepare("SELECT * FROM users WHERE google_id = ?").get(id);
 }
+
+export function getReview(userID, songID) {
+  const res = db
+    .prepare(
+      `SELECT * FROM song_reviews
+    WHERE user_id = ? AND song_id = ? 
+    `,
+    )
+    .get(userID, songID);
+  console.log(JSON.stringify(res));
+
+  return res;
+}

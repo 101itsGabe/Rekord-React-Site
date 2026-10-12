@@ -28,12 +28,14 @@ export async function getSong(query, pageNum) {
   try {
     const response = await fetch(`/api/song/${query}/${pageNum}`);
     const data = await response.json();
-    //console.log(data);
-    //This would have to change once i start pulling from databse not api
-    const convertedSongs = data.map((rec) => Song.fromApi(rec));
-    //console.log("Converted Songs");
-    //console.log(convertedSongs);
-    return convertedSongs;
+    console.log(data);
+    if (data.source === "db") {
+      console.log(data.songs);
+      return data.songs;
+    }
+    //const convertedSongs = data.songs.map((rec) => Song.fromApi(rec));
+    console.log(data.songs);
+    return data.songs;
   } catch (err) {
     console.error(err.message);
   }
@@ -57,4 +59,13 @@ export async function showSongCount() {
     console.log(err.message);
   }
 }
-//User and Auth functions
+
+export async function getSongByID(songID) {
+  try {
+    const response = await fetch(`/api/song/${songID}`);
+    //console.log(response.json());
+    return response.json();
+  } catch (err) {
+    console.log(err.message);
+  }
+}

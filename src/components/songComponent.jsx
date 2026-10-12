@@ -4,6 +4,7 @@ import noCvr from "../pics/noCvr.png";
 import { useState, useEffect, Text, useCallback } from "react";
 import { BarLoader } from "react-spinners";
 import { useUser } from "../components/userContext";
+import { Navigate, useNavigate } from "react-router-dom";
 
 export function SongArr({ searchArr, setPopup }) {
   const [showDropDown, setDropDown] = useState(false);
@@ -12,6 +13,7 @@ export function SongArr({ searchArr, setPopup }) {
   const { user } = useUser();
   const [playlists, setPlaylists] = useState([]);
   const [addNewPlaylist, setAddNewPlaylist] = useState(false);
+  const nav = useNavigate();
 
   useEffect(() => {
     if (!user) return;
@@ -35,6 +37,10 @@ export function SongArr({ searchArr, setPopup }) {
     setDropDown(true);
   };
 
+  const handleSongPage = (songID) => {
+    console.log(songID);
+    nav(`/song/${songID}`);
+  };
   const handleAddSong = async (song, playlistID) => {
     try {
       await addSongToPlaylist({
@@ -53,7 +59,7 @@ export function SongArr({ searchArr, setPopup }) {
         <li key={obj.id}>
           <div className="song-div">
             <img
-              src={obj.coverUrl || noCvr}
+              src={obj.cover_url || noCvr}
               alt={obj.title}
               loading="lazy"
               onError={(e) => {
@@ -62,8 +68,14 @@ export function SongArr({ searchArr, setPopup }) {
               }}
             />
             <div className="song-div-text">
-              <span>{obj.title}</span>
-              <span>{obj.artist}</span>
+              <span
+                onClick={() => {
+                  handleSongPage(obj.id);
+                }}
+              >
+                {obj.title}
+              </span>
+              <span>{obj.artist_name}</span>
             </div>
             <div className="song-btn-column">
               <button

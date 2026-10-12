@@ -86,3 +86,14 @@ export async function uploadPlaylistCover(userID, playlistID, file) {
   if (!res.ok) throw new Error("Upload Failed");
   return res.json();
 }
+
+export async function getReview(songID, userID) {
+  try {
+    const res = await fetch(`/api/song/${songID}/reviews/${userID}`);
+    if (!res.ok) throw new Error("Could not get review");
+    console.log(res.json());
+    return res.json();
+  } catch (err) {
+    console.log(err.message);
+  }
+}

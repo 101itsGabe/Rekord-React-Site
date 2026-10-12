@@ -8,10 +8,12 @@ export async function getSong(query, pageNum) {
   const offset = pageNum * 10;
   const seen = new Map();
   const result = checkSongByQuery(query);
-  console.log(newQ);
+  if (result.length > 0) {
+    return { source: "db", songs: result };
+  }
   const url =
     baseURL +
-    `recording?query=${encodeURIComponent(newQ)}&limit=50&offset=${offset}&fmt=json`;
+    `recording?query=${encodeURIComponent(newQ)}&limit=10&offset=${offset}&fmt=json`;
   let mbRes = await fetch(url, {
     headers: { "User-Agent": "GTrackList/0.1.0 (manngabe@gmail.com)" },
   });
@@ -28,15 +30,16 @@ export async function getSong(query, pageNum) {
   const data = await mbRes.json();
   if (data.recordings.length <= 0 || !data.recordings) {
     console.log("Nothing came up");
+    return null;
   } else {
     data.recordings.forEach((song) => {
-      addSongToDB(song);
-      if (!seen.has(song.id)) seen.set(song.id, song);
+      const dbSong = addSongToDB(song);
+      if (!seen.has(dbSong.id)) seen.set(dbSong.id, dbSong);
     });
   }
 
   const sorted = [...seen.values()].sort((a, b) => b.score - a.score);
-  return sorted;
+  return { source: "mb", songs: sorted };
 }
 
 export function getAlbum() {}
@@ -73,6 +76,7 @@ export function addSongToDB(song) {
     release_id: song["releases"]?.[0].id ?? "",
     release_group_id: song.releases?.[0]?.["release-group"]?.id ?? "",
   });
+  return checkSongDB(song.id);
 }
 
 export function checkSongByQuery(query) {
@@ -90,13 +94,12 @@ export function checkSongByQuery(query) {
   let sqlQ = conditions.join(" AND ");
   const res = db
     .prepare(
-      `SELECT title, artist_name FROM songs
+      `SELECT * FROM songs
       WHERE ${sqlQ}
     `,
     )
     .all(...params);
-  console.log("Checking song by query");
-  console.log(res);
+
   return res;
 }
 export function showSongs() {
@@ -133,4 +136,18 @@ export function newQuery(query) {
       return `(recording:${w} OR artist:${w})`;
     })
     .join(" AND ");
+}
+
+export async function getSongByID(songID) {
+  const url =
+    baseURL +
+    `recoding/${encodeURIComponent(songID)}?fmt=json&inc=artists+releases+release-groups`;
+  const mbRes = await fetch(url, {
+    headers: { "User-Agent": "GTrackList/0.1.0 (manngabe@gmail.com)" },
+  });
+  if (!mbRes.ok) {
+    throw new Error(`MusicBrainz ${mbRes.status}: ${mbRes.text()}`);
+  }
+  const data = mbRes.json();
+  return data;
 }

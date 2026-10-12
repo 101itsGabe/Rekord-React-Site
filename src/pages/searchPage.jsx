@@ -56,7 +56,7 @@ export function SearchPage() {
       } else if (searchType === "artist") {
         data = await getArtist(searchStr, 0);
       }
-      console.log(data);
+      //console.log(data);
       setArr(data);
       setLoading(false);
     } catch (err) {

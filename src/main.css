@@ -162,6 +162,9 @@
     "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
     "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
 }
+.song-div-text:hover {
+  cursor: pointer;
+}
 
 .song-btn-column {
   display: flex;

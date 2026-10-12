@@ -47,6 +47,16 @@ function init() {
         PRIMARY KEY (playlist_id, song_id)
     );
 
+    CREATE TABLE IF NOT EXISTS song_reviews (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  song_id TEXT NOT NULL REFERENCES songs(id) ON DELETE CASCADE,
+  rating INTEGER,
+  text TEXT,
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE (user_id, song_id)
+);
+
     `);
 }
 //id, title, artist, album, lengthMs, releaseDate, releaseGroupID

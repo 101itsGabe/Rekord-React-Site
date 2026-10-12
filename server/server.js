@@ -7,6 +7,7 @@ import {
   showSongs,
   showSongCount,
   checkSongDB,
+  getSongByID,
 } from "./models/musicApi.js";
 import {
   createUser,
@@ -14,6 +15,7 @@ import {
   showUsers,
   getUserById,
   getUserByGID,
+  getReview,
 } from "./models/usersApi.js";
 import {
   getPlaylists,
@@ -45,7 +47,7 @@ app.get("/api/artist/:query/:pageNum", async (req, res) => {
   try {
     const data = await getArtist(req.params.query, req.params.pageNum);
     data.artists.forEach((element) => {
-      console.log(element.name + "\n");
+      //console.log(element.name + "\n");
     });
     res.json(data);
   } catch (err) {
@@ -54,11 +56,21 @@ app.get("/api/artist/:query/:pageNum", async (req, res) => {
   }
 });
 
-app.get("/api/song/:id", (req, res) => {
+app.get("/api/song/:id", async (req, res) => {
   //console.log(req.params.id);
-  const song = checkSongDB(req.params.id);
-  //console.log(song);
+  let song;
+  try {
+    song = checkSongDB(req.params.id);
+    //sconsole.log(song);
+    if (song.length <= 0) {
+      song = await getSongByID(req.params.id);
+    }
+    res.json(song);
+  } catch (err) {
+    console.log(err.message);
+  }
 });
+
 app.get("/api/song/:query/:pageNum", async (req, res) => {
   try {
     const data = await getSong(req.params.query, req.params.pageNum);
@@ -173,5 +185,12 @@ app.post(
     }
   },
 );
+
+app.get("/api/song/:songID/reviews/:userID", (req, res) => {
+  let { songID, userID } = req.params;
+  const result = getReview(userID, songID);
+  if (!result) return res.status(404).json({ error: "Review not found" });
+  return res.json(result);
+});
 
 app.listen(3001, "0.0.0.0", () => console.log("Server Running"));
