@@ -269,3 +269,19 @@
   width: 100px;
   height: 100px;
 }
+
+.review-dialog {
+  width: min(420px, 90vw);
+  padding: 20px;
+  color: #fff;
+  background: #242323;
+  opacity: 0.8;
+  border: 3px solid #21a2ca;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(15, 112, 142, 0.4);
+}
+
+.review-star {
+  width: 25px;
+  height: 25px;
+}

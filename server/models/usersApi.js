@@ -52,6 +52,14 @@ export function getReview(userID, songID) {
     )
     .get(userID, songID);
   console.log(JSON.stringify(res));
-
   return res;
+}
+
+export function addReview(userID, songID, rating, review) {
+  const res = db
+    .prepare(
+      `INSERT INTO song_reviews(user_id, song_id, rating, review)
+    VALUES(@user_id, @song_id, @rating, @review`,
+    )
+    .run(userID, songID, rating, review);
 }

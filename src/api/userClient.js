@@ -74,7 +74,6 @@ export async function addSongToPlaylist({ userID, playlistID, songID }) {
 }
 
 export async function uploadPlaylistCover(userID, playlistID, file) {
-  console.log("da file: " + file.name);
   const formData = new FormData();
   formData.append("cover", file);
 
@@ -93,6 +92,24 @@ export async function getReview(songID, userID) {
     if (!res.ok) throw new Error("Could not get review");
     console.log(res.json());
     return res.json();
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+export async function addReview(userID, songID, rating, review) {
+  try {
+    const res = await fetch(`/api/user/${userID}/review/${songID}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        rating: rating,
+        review: review,
+      }),
+    });
+    console.log(res.json());
   } catch (err) {
     console.log(err.message);
   }

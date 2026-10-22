@@ -11,14 +11,6 @@ import { SongPage } from "./pages/songPage";
 
 function App() {
   const { user } = useUser();
-  /*
-  const [curPage, setPage] = useState(1);
-
-  if (curPage === 0) return <SearchPage setJSX={setPage} />;
-  else if (curPage === 1) return <LogIn setPage={setPage} />;
-  else if (curPage === 2) return <UserPage />;
-  else if (curPage === 3) return <SignUp setPage={setPage} />;
-  */
 
   return (
     <>

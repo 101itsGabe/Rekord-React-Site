@@ -165,7 +165,6 @@ app.post(
   "/api/user/:userID/addSongToPlaylist/:playlistID/:songID",
   (req, res) => {
     const { userID, playlistID, songID } = req.params;
-    //console.log(req.params);
     const result = addSongToPlaylist(songID, playlistID, userID);
     res.json(result);
   },
@@ -191,6 +190,11 @@ app.get("/api/song/:songID/reviews/:userID", (req, res) => {
   const result = getReview(userID, songID);
   if (!result) return res.status(404).json({ error: "Review not found" });
   return res.json(result);
+});
+
+app.post("/api/user/:userID/review/:songID", (req, res) => {
+  let { rating, review } = req.body;
+  let { userID, songID } = req.params;
 });
 
 app.listen(3001, "0.0.0.0", () => console.log("Server Running"));

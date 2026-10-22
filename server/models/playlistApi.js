@@ -8,14 +8,6 @@ export function getPlaylists(id) {
 }
 
 export function addPlaylist(userID, name, song = null) {
-  /*
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        user_id INTEGER NOT NULL,
-        name TEXT NOT NULL,
-        description TEXT,
-        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-    */
   const res = db
     .prepare(`INSERT INTO playlists(user_id, name) VALUES (@user_id, @name)`)
     .run({
