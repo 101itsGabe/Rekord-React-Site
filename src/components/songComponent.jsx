@@ -57,7 +57,12 @@ export function SongArr({ searchArr, setPopup }) {
     <ul className="song-list">
       {searchArr.map((obj) => (
         <li key={obj.id}>
-          <div className="song-div">
+          <div
+            className="song-div"
+            onClick={() => {
+              handleSongPage(obj.id);
+            }}
+          >
             <img
               src={obj.cover_url || noCvr}
               alt={obj.title}

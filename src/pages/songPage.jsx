@@ -4,6 +4,8 @@ import { getReview } from "../api/userClient";
 import { useParams } from "react-router-dom";
 import { useUser } from "../components/userContext";
 import { ReviewDialog } from "../components/addReviewComponent";
+import { FaSadCry, FaStar } from "react-icons/fa";
+import { green, grey } from "@mui/material/colors";
 export function SongPage() {
   const [song, setSong] = useState(null);
   const { user } = useUser();
@@ -11,16 +13,23 @@ export function SongPage() {
   const [loading, setLoading] = useState(true);
   const [review, setReview] = useState(null);
   const [showDialog, setDialog] = useState(false);
+  const [didReview, setDidReview] = useState(false);
+  const [userRating, setRating] = useState(0);
   useEffect(() => {
     const load = async () => {
       if (!song) {
         const songID = params.id;
-        const res = await getSongByID(songID);
-        setSong(res);
+        const curSong = await getSongByID(songID);
+        setSong(curSong);
       }
       if (song && loading) {
         const curReview = await getReview(song.id, user.id);
-        setReview(curReview);
+        if (curReview != null) {
+          console.log(curReview.rating);
+          setDidReview(true);
+          setRating(curReview.rating);
+        }
+        //setRating(curReview.rating);
         setLoading(false);
       }
     };
@@ -29,9 +38,21 @@ export function SongPage() {
   return (
     <div>
       {song ? (
-        <div>
+        <div className="song-page">
           <img src={song.cover_url} />
           <span>{song.title}</span>
+          {didReview ? (
+            <div>
+              {[...Array(5)].map((star, index) => {
+                return (
+                  <FaStar
+                    color={userRating >= index + 1 ? "42a5f5" : grey}
+                    style={{ width: 20, height: 20 }}
+                  />
+                );
+              })}
+            </div>
+          ) : null}
           {review ? (
             <span>{review.text}</span>
           ) : (
@@ -52,8 +73,11 @@ export function SongPage() {
           <ReviewDialog
             song={song}
             user={user}
-            onClose={() => {
+            onClose={async () => {
               setDialog(false);
+              setDidReview(true);
+              let curReview = await getReview(song.id, user.id);
+              setRating(curReview.rating);
             }}
           />
         </div>

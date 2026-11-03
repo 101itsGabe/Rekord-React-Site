@@ -28,13 +28,13 @@ export async function getSong(query, pageNum) {
   try {
     const response = await fetch(`/api/song/${query}/${pageNum}`);
     const data = await response.json();
-    console.log(data);
+    //console.log(data);
     if (data.source === "db") {
-      console.log(data.songs);
+      //console.log(data.songs);
       return data.songs;
     }
     //const convertedSongs = data.songs.map((rec) => Song.fromApi(rec));
-    console.log(data.songs);
+    //console.log(data.songs);
     return data.songs;
   } catch (err) {
     console.error(err.message);
@@ -52,7 +52,7 @@ export async function showSongs() {
 }
 
 export async function showSongCount() {
-  console.log("Inside Show Function");
+  //console.log("Inside Show Function");
   try {
     await fetch("/api/showSongCount");
   } catch (err) {

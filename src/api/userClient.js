@@ -89,8 +89,11 @@ export async function uploadPlaylistCover(userID, playlistID, file) {
 export async function getReview(songID, userID) {
   try {
     const res = await fetch(`/api/song/${songID}/reviews/${userID}`);
-    if (!res.ok) throw new Error("Could not get review");
-    console.log(res.json());
+    if (!res.ok) {
+      //console.log("Could not get review");
+      return null;
+    }
+    //console.log(res.json());
     return res.json();
   } catch (err) {
     console.log(err.message);
@@ -109,7 +112,7 @@ export async function addReview(userID, songID, rating, review) {
         review: review,
       }),
     });
-    console.log(res.json());
+    //sconsole.log(res.json());
   } catch (err) {
     console.log(err.message);
   }

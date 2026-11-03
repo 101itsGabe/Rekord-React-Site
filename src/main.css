@@ -285,3 +285,14 @@
   width: 25px;
   height: 25px;
 }
+
+.song-page {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+}
+
+.song-page > img {
+  width: 250px;
+  height: 250px;
+}

@@ -16,6 +16,7 @@ import {
   getUserById,
   getUserByGID,
   getReview,
+  addReview,
 } from "./models/usersApi.js";
 import {
   getPlaylists,
@@ -192,9 +193,12 @@ app.get("/api/song/:songID/reviews/:userID", (req, res) => {
   return res.json(result);
 });
 
+//Reviews
 app.post("/api/user/:userID/review/:songID", (req, res) => {
   let { rating, review } = req.body;
   let { userID, songID } = req.params;
+  //Add to review table
+  addReview(userID, songID, rating, review);
 });
 
 app.listen(3001, "0.0.0.0", () => console.log("Server Running"));

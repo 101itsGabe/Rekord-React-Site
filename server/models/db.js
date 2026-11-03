@@ -52,7 +52,7 @@ function init() {
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   song_id TEXT NOT NULL REFERENCES songs(id) ON DELETE CASCADE,
   rating INTEGER,
-  text TEXT,
+  review TEXT,
   created_at TEXT DEFAULT CURRENT_TIMESTAMP,
   UNIQUE (user_id, song_id)
 );
