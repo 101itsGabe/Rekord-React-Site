@@ -100,7 +100,26 @@ export async function getReview(songID, userID) {
   }
 }
 
-export async function addReview(userID, songID, rating, review) {
+export async function getAllUserReviews(userID) {
+  try {
+    const res = await fetch(`/api/user/reviews/${userID}`);
+    if (!res.ok) {
+      return null;
+    }
+    return res.json();
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+export async function addReview(
+  userID,
+  songID,
+  songName,
+  artistName,
+  rating,
+  review,
+) {
   try {
     const res = await fetch(`/api/user/${userID}/review/${songID}`, {
       method: "POST",
@@ -110,6 +129,8 @@ export async function addReview(userID, songID, rating, review) {
       body: JSON.stringify({
         rating: rating,
         review: review,
+        songName: songName,
+        artistName: artistName,
       }),
     });
     //sconsole.log(res.json());

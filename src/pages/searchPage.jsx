@@ -134,10 +134,13 @@ export function SearchPage() {
           <div>
             <Spinners.BounceLoader color="#707ba6" size={60} padding={20} />
           </div>
-        ) : searchType === "song" ? (
+        ) : searchArr.length > 0 ? (
           <SongArr searchArr={searchArr} setPopup={setPopup} />
         ) : (
-          <ArtistArr searchArr={searchArr} />
+          <div>
+            <span>No song found</span>
+            <button>Add it here!</button>
+          </div>
         )}
         {showPopup ? (
           <PlaylistDialog
@@ -147,13 +150,15 @@ export function SearchPage() {
             }}
           />
         ) : null}
-        <div style={{ paddingBottom: 30 }}>
-          <button onClick={() => handlePage(false)} disabled={pageNum === 0}>
-            Back
-          </button>
-          <text style={{ padding: 5 }}>{pageNum}</text>
-          <button onClick={() => handlePage(true)}>Next</button>
-        </div>
+        {searchArr.length <= 0 ? null : (
+          <div style={{ paddingBottom: 30 }}>
+            <button onClick={() => handlePage(false)} disabled={pageNum === 0}>
+              Back
+            </button>
+            <text style={{ padding: 5 }}>{pageNum}</text>
+            <button onClick={() => handlePage(true)}>Next</button>
+          </div>
+        )}
       </header>
     </div>
   );

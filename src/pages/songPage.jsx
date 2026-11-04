@@ -77,6 +77,7 @@ export function SongPage() {
               setDialog(false);
               setDidReview(true);
               let curReview = await getReview(song.id, user.id);
+              console.log(curReview);
               setRating(curReview.rating);
             }}
           />

@@ -51,6 +51,8 @@ function init() {
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   song_id TEXT NOT NULL REFERENCES songs(id) ON DELETE CASCADE,
+  song_name TEXT,
+  artist_name TEXT,
   rating INTEGER,
   review TEXT,
   created_at TEXT DEFAULT CURRENT_TIMESTAMP,

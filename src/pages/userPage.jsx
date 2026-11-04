@@ -1,15 +1,18 @@
 import { useUser } from "../components/userContext";
 import profile from "../pics/profile.png";
 import { useEffect, useState, Text } from "react";
-import { getPlaylists } from "../api/userClient";
+import { getPlaylists, getAllUserReviews } from "../api/userClient";
+import { getSong } from "../api/songClient";
 import { PlaylistList } from "../components/playlistListComponent.jsx";
 import { PlaylistDialog } from "../components/addPlaylistComponent";
+import { UserReviews } from "../components/userReviewComponent";
 
 export function UserPage({}) {
   const { user } = useUser();
   const [playlists, setPlaylists] = useState([]);
   const [showPopup, setPopup] = useState(false);
   const [page, setPage] = useState(1);
+  const [reviews, setReviews] = useState(null);
 
   useEffect(() => {
     let ran = false;
@@ -17,6 +20,9 @@ export function UserPage({}) {
       async function run() {
         try {
           const arr = await getPlaylists(user.id);
+          const reviewsArr = await getAllUserReviews(user.id);
+          console.log(reviewsArr);
+          setReviews(reviewsArr);
           setPlaylists(arr);
         } catch (err) {
           console.log(err.message);
@@ -26,6 +32,37 @@ export function UserPage({}) {
       ran = true;
     }
   }, []);
+
+  const renderTab = () => {
+    switch (page) {
+      case 1:
+        return (
+          <div>
+            <span style={{ color: "white" }}>Recent Reviews</span>
+            {reviews === null || reviews.length <= 0 ? (
+              <div>
+                <span>Review a song!</span>
+              </div>
+            ) : (
+              <UserReviews reviews={reviews} />
+            )}
+          </div>
+        );
+      case 2:
+        return (
+          <button
+            onClick={() => {
+              setPopup(true);
+            }}
+          >
+            Add Playlist +
+          </button>
+        );
+
+      case 3:
+        return <span style={{ color: "white" }}>Hello</span>;
+    }
+  };
 
   return (
     <div className="user-page-background">
@@ -38,18 +75,31 @@ export function UserPage({}) {
         />
       </div>
       <div className="user-tabs">
-        <span onClick={() => setPage(1)}>Reviews</span>
-        <span onClick={() => setPage(2)}>Playlists</span>
-        <span>THe Friends we made along the way</span>
+        <button
+          onClick={() => {
+            console.log(reviews);
+            setPage(1);
+          }}
+        >
+          Reviews
+        </button>
+        <button
+          onClick={() => {
+            setPage(2);
+          }}
+        >
+          Playlists
+        </button>
+        <button
+          onClick={() => {
+            setPage(3);
+          }}
+        >
+          The Friends we made along the way
+        </button>
         <span>Tab 4</span>
       </div>
-      <button
-        onClick={() => {
-          setPopup(true);
-        }}
-      >
-        Add Playlist +
-      </button>
+      <div>{renderTab()}</div>
       <PlaylistList playlists={playlists} />
       {showPopup ? (
         <PlaylistDialog

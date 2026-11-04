@@ -30,7 +30,7 @@ export async function getSong(query, pageNum) {
   const data = await mbRes.json();
   if (data.recordings.length <= 0 || !data.recordings) {
     console.log("Nothing came up");
-    return null;
+    return { source: "mb", songs: data.recordings };
   } else {
     data.recordings.forEach((song) => {
       const dbSong = addSongToDB(song);

@@ -17,6 +17,7 @@ import {
   getUserByGID,
   getReview,
   addReview,
+  getAllUserReviews,
 } from "./models/usersApi.js";
 import {
   getPlaylists,
@@ -58,11 +59,10 @@ app.get("/api/artist/:query/:pageNum", async (req, res) => {
 });
 
 app.get("/api/song/:id", async (req, res) => {
-  //console.log(req.params.id);
   let song;
   try {
     song = checkSongDB(req.params.id);
-    //sconsole.log(song);
+    //console.log(song);
     if (song.length <= 0) {
       song = await getSongByID(req.params.id);
     }
@@ -75,7 +75,6 @@ app.get("/api/song/:id", async (req, res) => {
 app.get("/api/song/:query/:pageNum", async (req, res) => {
   try {
     const data = await getSong(req.params.query, req.params.pageNum);
-    //console.log(data);
     return res.json(data);
   } catch (err) {
     console.error(err);
@@ -140,9 +139,7 @@ app.get("/api/getUser/:id", async (req, res) => {
 });
 
 app.get("/api/user/:id/getPlaylists", (req, res) => {
-  //console.log("User id: " + req.params.id);
   const data = getPlaylists(req.params.id);
-  //console.log(JSON.stringify(data));
   res.json(data);
 });
 
@@ -186,19 +183,25 @@ app.post(
   },
 );
 
+//reviews
 app.get("/api/song/:songID/reviews/:userID", (req, res) => {
   let { songID, userID } = req.params;
   const result = getReview(userID, songID);
   if (!result) return res.status(404).json({ error: "Review not found" });
-  return res.json(result);
+  res.json(result);
 });
 
-//Reviews
+app.get("/api/user/reviews/:userID", (req, res) => {
+  let { userID } = req.params;
+  const result = getAllUserReviews(userID);
+  res.json(result);
+});
+
 app.post("/api/user/:userID/review/:songID", (req, res) => {
-  let { rating, review } = req.body;
+  let { rating, review, songName, artistName } = req.body;
   let { userID, songID } = req.params;
   //Add to review table
-  addReview(userID, songID, rating, review);
+  addReview(userID, songID, songName, artistName, rating, review);
 });
 
 app.listen(3001, "0.0.0.0", () => console.log("Server Running"));

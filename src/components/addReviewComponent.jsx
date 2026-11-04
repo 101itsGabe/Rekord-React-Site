@@ -14,7 +14,8 @@ export function ReviewDialog({ song, user, onClose }) {
   }, []);
 
   const handleAddReview = () => {
-    addReview(user.id, song.id, rating, review);
+    console.log(song);
+    addReview(user.id, song.id, song.title, song.artist_name, rating, review);
     onClose();
   };
   <dialog

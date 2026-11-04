@@ -6,7 +6,7 @@ import { BarLoader } from "react-spinners";
 import { useUser } from "../components/userContext";
 import { Navigate, useNavigate } from "react-router-dom";
 
-export function SongArr({ searchArr, setPopup }) {
+export function SongArr({ searchArr = [], setPopup }) {
   const [showDropDown, setDropDown] = useState(false);
   const [curSong, setSong] = useState(null);
   const [curPlaylist, setPlaylist] = useState("");

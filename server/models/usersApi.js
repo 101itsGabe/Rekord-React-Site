@@ -55,18 +55,39 @@ export function getReview(userID, songID) {
   return res;
 }
 
-export function addReview(userID, songID, rating, review) {
+export function addReview(
+  userID,
+  songID,
+  songName,
+  artistName,
+  rating,
+  review,
+) {
   //console.log(userID, songID, rating, review);
   const res = db
     .prepare(
-      `INSERT INTO song_reviews(user_id, song_id, rating, review)
-    VALUES(@user_id, @song_id, @rating, @review)`,
+      `INSERT INTO song_reviews(user_id, song_id, song_name, artist_name, rating, review)
+    VALUES(@user_id, @song_id, @song_name, @artist_name, @rating, @review)`,
     )
     .run({
       user_id: userID,
       song_id: songID,
+      song_name: songName,
+      artist_name: artistName,
       rating: rating,
       review: review,
     });
-  console.log(JSON.stringify(res));
+}
+
+export function getAllUserReviews(userID) {
+  const res = db
+    .prepare(
+      `SELECT * FROM song_reviews
+    WHERE user_id = ?
+    ORDER BY created_at DESC
+    LIMIT 5`,
+    )
+    .all(userID);
+  //console.log(JSON.stringify(res));
+  return res;
 }
