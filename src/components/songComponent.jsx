@@ -38,7 +38,6 @@ export function SongArr({ searchArr = [], setPopup }) {
   };
 
   const handleSongPage = (songID) => {
-    console.log(songID);
     nav(`/song/${songID}`);
   };
   const handleAddSong = async (song, playlistID) => {

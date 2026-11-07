@@ -8,6 +8,7 @@ import {
   showSongCount,
   checkSongDB,
   getSongByID,
+  showAllArtists,
 } from "./models/musicApi.js";
 import {
   createUser,
@@ -72,9 +73,10 @@ app.get("/api/song/:id", async (req, res) => {
   }
 });
 
-app.get("/api/song/:query/:pageNum", async (req, res) => {
+app.get("/api/song", async (req, res) => {
   try {
-    const data = await getSong(req.params.query, req.params.pageNum);
+    const { songQuery, artistQuery, pageNum } = req.query;
+    const data = await getSong(songQuery, artistQuery, pageNum);
     return res.json(data);
   } catch (err) {
     console.error(err);
@@ -183,6 +185,10 @@ app.post(
   },
 );
 
+app.get("/api/showArtists", (req, res) => {
+  console.log("Inside Showing artists");
+  showAllArtists();
+});
 //reviews
 app.get("/api/song/:songID/reviews/:userID", (req, res) => {
   let { songID, userID } = req.params;

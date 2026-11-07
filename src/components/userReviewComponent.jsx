@@ -3,10 +3,12 @@ import { getSongByID } from "../api/songClient";
 import { FaStar } from "react-icons/fa";
 import noCvr from "../pics/noCvr.png";
 import * as Spinners from "react-spinners";
+import { useNavigate } from "react-router-dom";
 
 export function UserReviews({ reviews }) {
   const [songs, setSongs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const nav = useNavigate();
   useEffect(() => {
     const run = async () => {
       const res = await Promise.all(
@@ -18,6 +20,10 @@ export function UserReviews({ reviews }) {
     };
     run();
   }, []);
+
+  const handleSongPage = (songID) => {
+    nav(`/song/${songID}`);
+  };
   return (
     <div>
       {loading ? (
@@ -27,7 +33,7 @@ export function UserReviews({ reviews }) {
           {reviews.map((obj) => {
             const curSong = songs.find((song) => song.id === obj.song_id);
             return (
-              <li key={obj.id}>
+              <li key={obj.id} onClick={() => handleSongPage(obj.song_id)}>
                 <div className="user-review">
                   <img src={curSong.cover_url || noCvr} />
                   <div className="user-review-info">
@@ -48,6 +54,13 @@ export function UserReviews({ reviews }) {
                     </div>
                     <span className="user-reivew-text">{obj.review}</span>
                   </div>
+                  <span className="user-review-date">
+                    {new Date(obj.created_at).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    })}
+                  </span>
                 </div>
               </li>
             );

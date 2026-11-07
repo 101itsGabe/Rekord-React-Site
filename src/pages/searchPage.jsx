@@ -4,6 +4,7 @@ import {
   getSong,
   showSongs,
   showSongCount,
+  showAllArtists,
 } from "../api/songClient";
 import * as Spinners from "react-spinners";
 import "../main.css";
@@ -17,7 +18,8 @@ import { UserPage } from "./userPage";
 
 export function SearchPage() {
   const navigate = useNavigate();
-  const [searchStr, setSearch] = useState("");
+  const [searchSongStr, setSongSearch] = useState("");
+  const [searchArtistStr, setArtistSearch] = useState("");
   const [searchArr, setArr] = useState([]);
   const [error, setErr] = useState("");
   const [pageNum, setPage] = useState(0);
@@ -38,6 +40,13 @@ export function SearchPage() {
       console.error(err.message);
     }
   };
+  const handleShowArtists = async () => {
+    try {
+      await showAllArtists();
+    } catch (err) {
+      console.log(err.message);
+    }
+  };
   const handleShowSong = async () => {
     try {
       await showSongs();
@@ -52,7 +61,7 @@ export function SearchPage() {
       setPage(0);
       let data;
       if (searchType === "song") {
-        data = await getSong(searchStr, 0);
+        data = await getSong(searchSongStr, searchArtistStr, 0);
       } else if (searchType === "artist") {
         data = await getArtist(searchStr, 0);
       }
@@ -111,9 +120,16 @@ export function SearchPage() {
         >
           <input
             className="searchBar"
-            value={searchStr}
+            value={searchSongStr}
             placeholder="Search a song..."
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => setSongSearch(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && handleSong()}
+          />
+          <input
+            className="artist-search-bar"
+            value={searchArtistStr}
+            placeholder="Enter artist..."
+            onChange={(e) => setArtistSearch(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSong()}
           />
           <button
@@ -130,6 +146,7 @@ export function SearchPage() {
         </div>
         <button onClick={handleShowSong}>Show Songs</button>
         <button onClick={handleSongCount}>Show Song Count</button>
+        <button onClick={handleShowArtists}>Show Artists</button>
         {loading ? (
           <div>
             <Spinners.BounceLoader color="#707ba6" size={60} padding={20} />

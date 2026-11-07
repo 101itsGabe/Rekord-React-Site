@@ -39,6 +39,8 @@ export function UserPage({}) {
         return (
           <div>
             <span style={{ color: "white" }}>Recent Reviews</span>
+            <span style={{ color: "white" }}>Songs</span>
+            <span style={{ color: "white" }}>Albums</span>
             {reviews === null || reviews.length <= 0 ? (
               <div>
                 <span>Review a song!</span>

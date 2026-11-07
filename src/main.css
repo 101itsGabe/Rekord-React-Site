@@ -43,6 +43,7 @@
 }
 .searchBar {
   flex: 1;
+  width: 75%;
   padding: 12px;
   border-radius: 30px;
   background-color: #363636;
@@ -293,8 +294,9 @@
 }
 
 .song-page > img {
-  width: 250px;
-  height: 250px;
+  width: 100px;
+  height: 100px;
+  border-radius: 5px;
 }
 
 .user-review {
@@ -311,7 +313,7 @@
 .user-review-info {
   display: flex;
   flex-direction: column;
-  padding: 5px;
+  padding: 10px;
 }
 .user-stars {
   display: flex;
@@ -326,10 +328,32 @@
 .user-reivew-text {
   color: white;
   font-size: small;
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
 }
 
 .user-review > img {
   border-radius: 5px;
   width: 75px;
   height: 75px;
+}
+
+.user-review-date {
+  color: gray;
+  margin-left: auto;
+  font-size: small;
+  white-space: nowrap; /* never break onto a second line */
+  flex-shrink: 0; /* don't let flex squeeze it */
+}
+
+.artist-search-bar{
+  flex: auto;
+  max-width: 20%;
+  padding: 12px;
+  border-radius: 30px;
+  background-color: #363636;
+  color: white;
+  font-family: monospace;
+  font-size: 14px;
 }

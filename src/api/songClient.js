@@ -24,9 +24,10 @@ export async function showSQLSong(id) {
   }
 }
 
-export async function getSong(query, pageNum) {
+export async function getSong(songQuery, artistQuery, pageNum) {
   try {
-    const response = await fetch(`/api/song/${query}/${pageNum}`);
+    const params = new URLSearchParams({ songQuery, artistQuery, pageNum });
+    const response = await fetch(`/api/song?${params}`);
     const data = await response.json();
     //console.log(data);
     if (data.source === "db") {
@@ -65,6 +66,15 @@ export async function getSongByID(songID) {
     const response = await fetch(`/api/song/${songID}`);
     //console.log(response.json());
     return response.json();
+  } catch (err) {
+    console.log(err.message);
+  }
+}
+
+export async function showAllArtists() {
+  console.log("inside showing artrists");
+  try {
+    await fetch(`api/showArtists`);
   } catch (err) {
     console.log(err.message);
   }

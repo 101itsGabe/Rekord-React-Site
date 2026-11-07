@@ -25,7 +25,6 @@ export function SongPage() {
       if (song && loading) {
         const curReview = await getReview(song.id, user.id);
         if (curReview != null) {
-          console.log(curReview.rating);
           setDidReview(true);
           setRating(curReview.rating);
         }
@@ -41,6 +40,15 @@ export function SongPage() {
         <div className="song-page">
           <img src={song.cover_url} />
           <span>{song.title}</span>
+          <span>{song.album}</span>
+          <span>{song.artist_name}</span>
+          <span>
+            {new Date(song.release_date).toLocaleDateString("en-US", {
+              month: "short",
+              day: "numeric",
+              year: "numeric",
+            })}
+          </span>
           {didReview ? (
             <div>
               {[...Array(5)].map((star, index) => {
